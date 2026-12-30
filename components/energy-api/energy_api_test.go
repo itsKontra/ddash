@@ -408,3 +408,96 @@ func TestABadRequestIsInvalidArgument(t *testing.T) {
 		}
 	}
 }
+
+// rates are feed-in rates for April, June and July 2026, months the
+// simulated house exports in; May has none.
+func rates(julyPublished bool) []energyfake.Rate {
+	loc, _ := time.LoadLocation(vienna)
+	first := func(m time.Month) time.Time { return time.Date(2026, m, 1, 0, 0, 0, 0, loc) }
+	return []energyfake.Rate{
+		{At: first(time.April), Ct: 9, Published: true},
+		{At: first(time.June), Ct: 15, Published: true},
+		{At: first(time.July), Ct: 12, Published: julyPublished},
+	}
+}
+
+func TestTheExportEarnsItsMonthsRate(t *testing.T) {
+	_, _, c := setUp(t, energyfake.Options{Rates: rates(false)})
+
+	for _, tc := range []struct {
+		name      string
+		date      string
+		sell      float64
+		estimated bool
+	}{
+		{"a month with a published rate", "2026-06-15", 0.15, false},
+		{"a month whose rate is an estimate", "2026-07-10", 0.12, true},
+		{"a month without a rate has the last one before it", "2026-05-15", 0.09, true},
+		{"before the first rate it is the configured tariff", "2026-03-15", 0.05786, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := period(t, c, pb.Span_SPAN_MONTH, tc.date)
+
+			x, p := got.GetTotals(), got.GetPrices()
+			if x.GetGridExport() == 0 || !near(x.GetRevenue(), x.GetGridExport()*tc.sell) {
+				t.Errorf("revenue = %v for %v kWh, want them × %v", x.GetRevenue(), x.GetGridExport(), tc.sell)
+			}
+			if !near(p.GetSell(), tc.sell) || p.GetSellAveraged() || p.GetSellEstimated() != tc.estimated || p.GetBuy() != 0.2418 {
+				t.Errorf("prices = %v, want sell %v, estimated %v", p, tc.sell, tc.estimated)
+			}
+		})
+	}
+}
+
+// A year earns the sum of its months, each at its own rate, and names
+// their average.
+func TestAYearsExportEarnsEachMonthsRate(t *testing.T) {
+	_, _, c := setUp(t, energyfake.Options{Rates: rates(false)})
+
+	got := period(t, c, pb.Span_SPAN_YEAR, "2026-11-10")
+
+	want := 0.0
+	for i, b := range got.GetBuckets() {
+		sell := 0.12 // July's, and after it the last one known
+		switch month := i + 1; {
+		case month < 4:
+			sell = 0.05786
+		case month < 6:
+			sell = 0.09
+		case month == 6:
+			sell = 0.15
+		}
+		x := b.GetTotals()
+		if !near(x.GetRevenue(), x.GetGridExport()*sell) {
+			t.Errorf("month %d earned %v for %v kWh, want them × %v", i+1, x.GetRevenue(), x.GetGridExport(), sell)
+		}
+		want += x.GetRevenue()
+	}
+	x, p := got.GetTotals(), got.GetPrices()
+	if !near(x.GetRevenue(), want) || !near(p.GetSell()*x.GetGridExport(), want) || !p.GetSellAveraged() || !p.GetSellEstimated() {
+		t.Errorf("revenue %v, prices %v; want %v and its average, estimated", x.GetRevenue(), p, want)
+	}
+	if want := (x.GetFlows().GetSolarUsed()+x.GetFlows().GetBatteryUsed()-x.GetFlows().GetGridBattery())*0.2418 + x.GetRevenue(); !near(x.GetSavings(), want) {
+		t.Errorf("savings = %v, want %v", x.GetSavings(), want)
+	}
+}
+
+// The week of Monday 29 June 2026: its rate changes on Wednesday 1 July.
+func TestAWeekAcrossTwoMonthsEarnsBothRates(t *testing.T) {
+	_, _, c := setUp(t, energyfake.Options{Rates: rates(true)})
+
+	got := period(t, c, pb.Span_SPAN_WEEK, "2026-07-02")
+
+	for i, b := range got.GetBuckets() {
+		sell := 0.15
+		if i >= 2 {
+			sell = 0.12
+		}
+		if x := b.GetTotals(); x.GetGridExport() == 0 || !near(x.GetRevenue(), x.GetGridExport()*sell) {
+			t.Errorf("day %d earned %v for %v kWh, want them × %v", i, x.GetRevenue(), x.GetGridExport(), sell)
+		}
+	}
+	if p := got.GetPrices(); !p.GetSellAveraged() || p.GetSellEstimated() {
+		t.Errorf("prices = %v, want an average, not estimated", p)
+	}
+}

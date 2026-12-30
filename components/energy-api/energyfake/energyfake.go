@@ -12,8 +12,8 @@
 // It answers the Flux queries energy-api sends, and only those: from a
 // bucket, a range, a filter picking measurement and field, optionally
 // toFloat and a filter bounding each field's _value, then aggregateWindow
-// (mean or last, stamped with the window's start) or last() or first(),
-// then keep.
+// (mean or last, stamped with the window's start) or last() or first() or
+// neither, then keep.
 package energyfake
 
 import (
@@ -68,6 +68,16 @@ type Options struct {
 	VictronGap [2]time.Time
 	// InverterGap is the same for the Huawei inverter and its grid meter.
 	InverterGap [2]time.Time
+	// Rates are the monthly feed-in rates (measurement "oemag"); none when
+	// empty.
+	Rates []Rate
+}
+
+// Rate is one month's feed-in rate, written at At.
+type Rate struct {
+	At        time.Time
+	Ct        float64
+	Published bool
 }
 
 // Server is the fake. It is safe for concurrent use.
@@ -153,7 +163,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		s.mu.Lock()
 		s.queries = append(s.queries, body.Query)
 		s.sim.extend(s.opts.Now())
-		rows := s.sim.answer(q)
+		rows := append(s.sim.answer(q), s.rates(q)...)
 		s.mu.Unlock()
 		w.Header().Set("Content-Type", "text/csv; charset=utf-8")
 		fmt.Fprint(w, ",result,table,_time,_value,_field\r\n")
@@ -231,9 +241,32 @@ func parse(flux string) (query, error) {
 	} else if m := reReduce.FindStringSubmatch(flux); m != nil {
 		q.fn = m[1]
 	} else {
-		return q, fmt.Errorf("energyfake: no aggregateWindow, last() or first() in %q", flux)
+		q.fn = "" // every reading as it is
 	}
 	return q, nil
+}
+
+// rates answers the fields of the feed-in rates the query picks.
+func (s *Server) rates(q query) []out {
+	var rows []out
+	for table, key := range q.fields {
+		for _, r := range s.opts.Rates {
+			if r.At.Before(q.from) || !r.At.Before(q.to) {
+				continue
+			}
+			switch key {
+			case "oemag/ct":
+				rows = append(rows, out{table: table, field: "ct", at: r.At, v: r.Ct})
+			case "oemag/published":
+				v := 0.0
+				if r.Published {
+					v = 1
+				}
+				rows = append(rows, out{table: table, field: "published", at: r.At, v: v})
+			}
+		}
+	}
+	return rows
 }
 
 type out struct {

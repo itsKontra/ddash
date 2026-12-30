@@ -18,6 +18,7 @@ package fakelab
 
 import (
 	"fmt"
+	"math"
 	"net"
 	"net/http"
 	"os"
@@ -164,9 +165,10 @@ var systems = []system{
 		// The readings follow the clock: there is always a today. The
 		// battery charges from the grid every afternoon. The Victron is
 		// read from 200 days ago, and its VE.Bus counters begin 60 days
-		// ago, as after a backfilled history.
+		// ago, as after a backfilled history. The feed-in rate changes every
+		// month; the current one is an estimate.
 		serve: func(string) (http.Handler, error) {
-			return energyfake.New(energyfake.Options{GridCharge: [2]float64{13, 15}, VictronFrom: time.Now().AddDate(0, 0, -200), VEBusFrom: time.Now().AddDate(0, 0, -60)}), nil
+			return energyfake.New(energyfake.Options{GridCharge: [2]float64{13, 15}, VictronFrom: time.Now().AddDate(0, 0, -200), VEBusFrom: time.Now().AddDate(0, 0, -60), Rates: feedInRates(time.Now())}), nil
 		},
 	},
 	{
@@ -403,4 +405,22 @@ func (l *Lab) Close() {
 	for _, f := range l.cleanup {
 		f()
 	}
+}
+
+// feedInRates are the feed-in rates of the 15 months up to now's, each
+// from midnight in Vienna on its 1st.
+func feedInRates(now time.Time) []energyfake.Rate {
+	loc, err := time.LoadLocation("Europe/Vienna")
+	if err != nil {
+		loc = time.UTC
+	}
+	now = now.In(loc)
+	var rates []energyfake.Rate
+	for i := 14; i >= 0; i-- {
+		at := time.Date(now.Year(), now.Month()-time.Month(i), 1, 0, 0, 0, 0, loc)
+		// Dearer in winter: 6 to 12 ct.
+		ct := 9 + 3*math.Cos(2*math.Pi*float64(at.Month()-1)/12)
+		rates = append(rates, energyfake.Rate{At: at, Ct: math.Round(ct*1000) / 1000, Published: i > 0})
+	}
+	return rates
 }

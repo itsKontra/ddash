@@ -85,6 +85,17 @@ it("counts the money at the prices as a ledger: bought less sold makes the grid 
   expect(money.textContent).toContain(`Buying all ${kwh(t.consumption)} from the grid would have cost ${eur(t.consumption * 0.2418)}`);
 });
 
+it.each([
+  ["one published rate", {}, "14.874 ct"],
+  ["an estimated rate", { sellEstimated: true }, "14.874 ct, estimated"],
+  ["several rates", { sellAveraged: true }, "14.874 ct on average"],
+  ["several rates, one estimated", { sellAveraged: true, sellEstimated: true }, "14.874 ct on average, partly estimated"],
+])("says what a sold kWh earned at %s", async (_, flags, want) => {
+  await show(() => Response.json({ ...today, prices: { buy: 0.2507, sell: 0.14874, ...flags } }));
+
+  expect(panel("Money").textContent).toContain(`${kwh(today.totals.gridExport)} × ${want}+ `);
+});
+
 it("draws the period's energy as a Sankey, each node's counter as text and each flow's kWh on focus", async () => {
   await show();
 

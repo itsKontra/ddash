@@ -5,6 +5,14 @@ Release moves **Unreleased** under its tag ([releasing](releasing.md)).
 
 ## Unreleased
 
+- The Energy Page and its Widget count what the feed-in earned at each
+  month's own rate, where the InfluxDB bucket has OeMAG's monthly rates
+  (measurement `oemag`, see [deployment](deployment.md)). The ledger shows
+  the period's average rate, and says while a rate is still an estimate.
+  A bucket without them keeps using energy-api's **Feed-in tariff**.
+  **Check** energy-api's **Grid price** is what a kWh really costs, grid
+  fees and VAT included.
+
 - energy-api is **degraded** with "The Victron hasn't reported for 15 min"
   when the Victron stops reporting while the inverter still does (and the
   other way round), and sends one Notification when it goes quiet and one

@@ -3,7 +3,9 @@ syntax = "proto3";
 // energy-api reads the house's photovoltaic, grid, battery and consumption
 // data, read-only, from the InfluxDB v2 bucket Telegraf writes it to: the
 // Huawei SUN2000 inverter and its grid meter (measurements "kW" and "kWh")
-// and the Victron GX (measurement "victron"). It never writes to InfluxDB.
+// and the Victron GX (measurement "victron"). Where the bucket has monthly
+// feed-in rates (measurement "oemag"), the export is counted at them. It
+// never writes to InfluxDB.
 //
 // Implausible readings are left out: a power beyond ±25 kW (the meter's
 // "invalid" sentinel reads 2147483.647), and a counter step that goes
@@ -40,11 +42,14 @@ message EnergyApiConfig {
     placeholder: "0.2418"
     help: "What a kWh bought from the grid costs, taxes included. Leave empty to show no costs."
   }];
-  // What a kWh fed into the grid earns, in € with a decimal point.
+  // What a kWh fed into the grid earns, in € with a decimal point, where
+  // the bucket has no monthly rate for it (measurement "oemag": the fields
+  // "ct" in ct/kWh and "published", one point a month at midnight in
+  // Vienna on its 1st).
   string sell_price = 5 [(ddash.config.field) = {
     label: "Feed-in tariff (€/kWh)"
     placeholder: "0.05786"
-    help: "What a kWh fed into the grid earns."
+    help: "What a kWh fed into the grid earns. Only used where the bucket has no monthly OeMAG rates."
   }];
   // The battery's usable capacity in kWh, with a decimal point; empty
   // leaves the time to empty or full out.
@@ -183,7 +188,7 @@ message Totals {
   // of the use, less the house, the heat pump and the battery's losses,
   // is unmetered.
   double unsplit = 13;
-  // import × buy price, and export × sell price.
+  // import × buy price, and each hour's export × its month's feed-in rate.
   double cost = 9;
   double revenue = 10;
   // What the PV system saved: what the house used of its own (solar and
@@ -234,5 +239,12 @@ message Sample {
 message Prices {
   // € per kWh.
   double buy = 1;
+  // What the period's export earned per kWh: its average where the rate
+  // changed in it; without any export, the rate at its end.
   double sell = 2;
+  // Whether sell is an average over more than one rate.
+  bool sell_averaged = 3;
+  // Whether part of the export was counted at a rate that isn't published
+  // yet: the bucket's estimate, or the last rate known before it.
+  bool sell_estimated = 4;
 }

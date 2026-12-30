@@ -5,6 +5,13 @@ import { eur, kwh, pct, shares } from "./energy";
 /** A price per kWh in cents: "31.24 ct". */
 const cents = (v: number) => `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 }).format(v * 100)} ct`;
 
+/** What a kWh sold earned: "8.42 ct on average, partly estimated". */
+function sold(p: Prices): string {
+  const average = p.sellAveraged ? " on average" : "";
+  const estimated = p.sellEstimated ? (p.sellAveraged ? ", partly estimated" : ", estimated") : "";
+  return `${cents(p.sell)}${average}${estimated}`;
+}
+
 /** What the period's money adds up to. */
 export interface Money {
   /** Grid cost less feed-in revenue: the bill, or below zero what the feed-in earned over it. */
@@ -73,7 +80,7 @@ export function MoneyLedger({ t, prices }: { t: Totals; prices: Prices }) {
       <div>
         <div className="divide-y divide-border">
           <Line icon="arrow-down-left" tone="idle" label="Bought from the grid" detail={`${kwh(t.gridImport)} × ${cents(prices.buy)}`} value={`− ${eur(t.cost)}`} />
-          <Line icon="arrow-up-right" tone="up" label="Sold to the grid" detail={`${kwh(t.gridExport)} × ${cents(prices.sell)}`} value={`+ ${eur(t.revenue)}`} />
+          <Line icon="arrow-up-right" tone="up" label="Sold to the grid" detail={`${kwh(t.gridExport)} × ${sold(prices)}`} value={`+ ${eur(t.revenue)}`} />
         </div>
         <div className="flex items-baseline justify-between gap-3 border-t-2 border-foreground/15 pt-3">
           <span className="text-sm font-bold">{m.earned ? "Earned net" : "Grid bill"}</span>

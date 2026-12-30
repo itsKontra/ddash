@@ -7,7 +7,9 @@
 // energy-api reads the house's photovoltaic, grid, battery and consumption
 // data, read-only, from the InfluxDB v2 bucket Telegraf writes it to: the
 // Huawei SUN2000 inverter and its grid meter (measurements "kW" and "kWh")
-// and the Victron GX (measurement "victron"). It never writes to InfluxDB.
+// and the Victron GX (measurement "victron"). Where the bucket has monthly
+// feed-in rates (measurement "oemag"), the export is counted at them. It
+// never writes to InfluxDB.
 //
 // Implausible readings are left out: a power beyond ±25 kW (the meter's
 // "invalid" sentinel reads 2147483.647), and a counter step that goes
