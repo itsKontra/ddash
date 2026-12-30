@@ -5,6 +5,8 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"net/url"
+	"strconv"
 	"strings"
 
 	"google.golang.org/grpc/codes"
@@ -121,4 +123,24 @@ func (c *component) RenameStaticMapping(ctx context.Context, req *pfsenseapipb.R
 		return nil, err
 	}
 	return &pfsenseapipb.RenameStaticMappingResponse{Mapping: out}, nil
+}
+
+func (c *component) DeleteStaticMapping(ctx context.Context, req *pfsenseapipb.DeleteStaticMappingRequest) (*pfsenseapipb.DeleteStaticMappingResponse, error) {
+	err := c.write(ctx, func() error {
+		server, id, err := c.lookup(ctx, req.GetInterface(), req.GetMac())
+		if err != nil {
+			return err
+		}
+		if id < 0 {
+			return status.Errorf(codes.NotFound, "%s has no static mapping on %s", strings.ToLower(req.GetMac()), server.ID)
+		}
+		// pfSense takes a DELETE's parameters from the query string.
+		q := url.Values{"parent_id": {server.ID}, "id": {strconv.Itoa(id)}, "apply": {"true"}}
+		var deleted staticMapping
+		return c.api.send(ctx, http.MethodDelete, staticMappingPath+"?"+q.Encode(), nil, &deleted)
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &pfsenseapipb.DeleteStaticMappingResponse{}, nil
 }

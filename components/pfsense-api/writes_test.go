@@ -20,6 +20,7 @@ const (
 	readServers  = "GET /api/v2/services/dhcp_servers"
 	createMap    = "POST /api/v2/services/dhcp_server/static_mapping"
 	patchMap     = "PATCH /api/v2/services/dhcp_server/static_mapping"
+	deleteMap    = "DELETE /api/v2/services/dhcp_server/static_mapping"
 	applyRequest = "POST /api/v2/services/dhcp_server/apply"
 )
 
@@ -58,7 +59,7 @@ func phone() *pfsenseapipb.StaticMapping {
 func writes(fw *fakeFirewall) []string {
 	var out []string
 	for _, e := range fw.Log() {
-		if e == readServers || e == createMap || e == patchMap || e == applyRequest || e == pfsensefake.Applied {
+		if e == readServers || e == createMap || e == patchMap || e == deleteMap || e == applyRequest || e == pfsensefake.Applied {
 			out = append(out, e)
 		}
 	}
@@ -287,5 +288,49 @@ func TestAWritePfSenseRefusesFailsWithWhatPfSenseSaid(t *testing.T) {
 
 	if status.Code(err) != codes.FailedPrecondition || !strings.Contains(err.Error(), "valid hostname") {
 		t.Errorf("Create = %v, want FailedPrecondition with pfSense's message", err)
+	}
+}
+
+func TestDeletingAStaticMappingLeavesTheOthersAndApplies(t *testing.T) {
+	fw := firewall(t, "dhcp-quirks")
+	_, c := start(t, fw.URL)
+	if _, err := c.ListDhcpServers(t.Context(), &pfsenseapipb.ListDhcpServersRequest{}); err != nil {
+		t.Fatal(err)
+	}
+
+	// Upper case in the fixture.
+	if _, err := c.DeleteStaticMapping(t.Context(), &pfsenseapipb.DeleteStaticMappingRequest{Interface: "lan", Mac: "02:5e:00:00:10:01"}); err != nil {
+		t.Fatal(err)
+	}
+
+	if diff := cmp.Diff(quirkMappings()[1:], fw.StaticMappings("lan")); diff != "" {
+		t.Errorf("the LAN's static mappings (-want +got):\n%s", diff)
+	}
+	if fw.Pending() {
+		t.Error("DHCP changes still pending, want applied")
+	}
+	if diff := cmp.Diff([]string{readServers, readServers, deleteMap, pfsensefake.Applied}, writes(fw)); diff != "" {
+		t.Errorf("calls (-want +got):\n%s", diff)
+	}
+	got, err := c.ListDhcpServers(t.Context(), &pfsenseapipb.ListDhcpServersRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n := len(got.GetServers()[0].GetStaticMappings()); n != 2 {
+		t.Errorf("%d static mappings in the next read, want 2", n)
+	}
+}
+
+func TestDeleteRefusesAMACWithoutAStaticMapping(t *testing.T) {
+	fw := firewall(t, "baseline")
+	_, c := start(t, fw.URL)
+
+	_, err := c.DeleteStaticMapping(t.Context(), &pfsenseapipb.DeleteStaticMappingRequest{Interface: "lan", Mac: "02:5e:00:00:20:01"})
+
+	if status.Code(err) != codes.NotFound || !strings.Contains(err.Error(), "02:5e:00:00:20:01") {
+		t.Errorf("Delete = %v, want NotFound naming the MAC", err)
+	}
+	if diff := cmp.Diff(baselineMappings(), fw.StaticMappings("lan")); diff != "" {
+		t.Errorf("static mappings changed (-want +got):\n%s", diff)
 	}
 }

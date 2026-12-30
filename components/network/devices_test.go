@@ -90,6 +90,25 @@ func (f *firewall) RenameStaticMapping(_ context.Context, req *pfsenseapipb.Rena
 	return nil, status.Errorf(codes.NotFound, "%s has no static mapping on %s", req.GetMac(), req.GetInterface())
 }
 
+// DeleteStaticMapping deletes the MAC's mapping.
+func (f *firewall) DeleteStaticMapping(_ context.Context, req *pfsenseapipb.DeleteStaticMappingRequest, _ ...grpc.CallOption) (*pfsenseapipb.DeleteStaticMappingResponse, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.writes = append(f.writes, req)
+	if f.err != nil {
+		return nil, f.err
+	}
+	for _, s := range f.dhcp() {
+		for i, m := range s.GetStaticMappings() {
+			if s.GetInterface() == req.GetInterface() && m.GetMac() == req.GetMac() {
+				s.StaticMappings = slices.Delete(s.StaticMappings, i, i+1)
+				return &pfsenseapipb.DeleteStaticMappingResponse{}, nil
+			}
+		}
+	}
+	return nil, status.Errorf(codes.NotFound, "%s has no static mapping on %s", req.GetMac(), req.GetInterface())
+}
+
 // written returns the write requests the firewall received, in order.
 func (f *firewall) written() []proto.Message {
 	f.mu.Lock()

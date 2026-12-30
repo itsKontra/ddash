@@ -202,3 +202,35 @@ it("says so when the reserved range is full", async () => {
   expect(field(dialog, "Address").value).toBe("");
   expect(dialog.textContent).toMatch(/198\.18\.1\.20-198\.18\.1\.49 is full/);
 });
+
+it("removes an Adopted Device from its strip once confirmed, and not when cancelled", async () => {
+  const calls = await show("/network");
+  const removed = () => calls.filter((c) => c.method === "RemoveDevice").map((c) => c.body);
+
+  expect(within(open("galaxy-s24")).queryByRole("button", { name: "Remove…" })).toBeNull();
+  const strip = open("Living room TV");
+  fireEvent.click(within(strip).getByRole("button", { name: "Remove…" }));
+  const dialog = screen.getByRole("alertdialog", { name: "Remove Living room TV?" });
+  expect(dialog.textContent).toMatch(/198\.18\.1\.20/);
+  fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+  await settle();
+  expect(removed()).toEqual([]);
+
+  fireEvent.click(within(strip).getByRole("button", { name: "Remove…" }));
+  fireEvent.click(within(screen.getByRole("alertdialog", { name: "Remove Living room TV?" })).getByRole("button", { name: "Remove" }));
+  await settle();
+  expect(removed()).toEqual([{ mac: "02:5e:00:00:10:01" }]);
+});
+
+it.each(["/network", "/network/devices/02:5e:00:00:10:01"])("shows network's error when a removal fails on %s", async (path) => {
+  await show(path, {
+    RemoveDevice: () => Response.json({ code: "permission_denied", message: "pfSense answered 403" }, { status: 403 }),
+  });
+
+  if (path === "/network") open("Living room TV");
+  fireEvent.click(screen.getByRole("button", { name: "Remove…" }));
+  fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Remove" }));
+  await settle();
+
+  expect(screen.getByText("pfSense answered 403")).toBeTruthy();
+});

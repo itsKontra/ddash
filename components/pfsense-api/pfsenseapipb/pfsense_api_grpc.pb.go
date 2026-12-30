@@ -32,6 +32,7 @@ const (
 	PfsenseApiService_ListFirewallRules_FullMethodName    = "/ddash.pfsenseapi.PfsenseApiService/ListFirewallRules"
 	PfsenseApiService_CreateStaticMapping_FullMethodName  = "/ddash.pfsenseapi.PfsenseApiService/CreateStaticMapping"
 	PfsenseApiService_RenameStaticMapping_FullMethodName  = "/ddash.pfsenseapi.PfsenseApiService/RenameStaticMapping"
+	PfsenseApiService_DeleteStaticMapping_FullMethodName  = "/ddash.pfsenseapi.PfsenseApiService/DeleteStaticMapping"
 	PfsenseApiService_AddAliasAddress_FullMethodName      = "/ddash.pfsenseapi.PfsenseApiService/AddAliasAddress"
 	PfsenseApiService_RemoveAliasAddress_FullMethodName   = "/ddash.pfsenseapi.PfsenseApiService/RemoveAliasAddress"
 	PfsenseApiService_MoveAliasAddress_FullMethodName     = "/ddash.pfsenseapi.PfsenseApiService/MoveAliasAddress"
@@ -81,6 +82,10 @@ type PfsenseApiServiceClient interface {
 	// RenameStaticMapping changes the description of the MAC's static mapping
 	// on an interface's DHCP server and applies it. The address stays.
 	RenameStaticMapping(ctx context.Context, in *RenameStaticMappingRequest, opts ...grpc.CallOption) (*RenameStaticMappingResponse, error)
+	// DeleteStaticMapping deletes the MAC's static mapping on an interface's
+	// DHCP server and applies it, which restarts the DHCP server for a few
+	// seconds. Every other mapping stays.
+	DeleteStaticMapping(ctx context.Context, in *DeleteStaticMappingRequest, opts ...grpc.CallOption) (*DeleteStaticMappingResponse, error)
 	// AddAliasAddress appends an address with its description to an alias
 	// (firewall/alias) and applies it, which reloads the filter. An address
 	// the alias already holds is left as it is, and nothing is written.
@@ -233,6 +238,16 @@ func (c *pfsenseApiServiceClient) RenameStaticMapping(ctx context.Context, in *R
 	return out, nil
 }
 
+func (c *pfsenseApiServiceClient) DeleteStaticMapping(ctx context.Context, in *DeleteStaticMappingRequest, opts ...grpc.CallOption) (*DeleteStaticMappingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteStaticMappingResponse)
+	err := c.cc.Invoke(ctx, PfsenseApiService_DeleteStaticMapping_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *pfsenseApiServiceClient) AddAliasAddress(ctx context.Context, in *AddAliasAddressRequest, opts ...grpc.CallOption) (*AddAliasAddressResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AddAliasAddressResponse)
@@ -343,6 +358,10 @@ type PfsenseApiServiceServer interface {
 	// RenameStaticMapping changes the description of the MAC's static mapping
 	// on an interface's DHCP server and applies it. The address stays.
 	RenameStaticMapping(context.Context, *RenameStaticMappingRequest) (*RenameStaticMappingResponse, error)
+	// DeleteStaticMapping deletes the MAC's static mapping on an interface's
+	// DHCP server and applies it, which restarts the DHCP server for a few
+	// seconds. Every other mapping stays.
+	DeleteStaticMapping(context.Context, *DeleteStaticMappingRequest) (*DeleteStaticMappingResponse, error)
 	// AddAliasAddress appends an address with its description to an alias
 	// (firewall/alias) and applies it, which reloads the filter. An address
 	// the alias already holds is left as it is, and nothing is written.
@@ -424,6 +443,9 @@ func (UnimplementedPfsenseApiServiceServer) CreateStaticMapping(context.Context,
 }
 func (UnimplementedPfsenseApiServiceServer) RenameStaticMapping(context.Context, *RenameStaticMappingRequest) (*RenameStaticMappingResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RenameStaticMapping not implemented")
+}
+func (UnimplementedPfsenseApiServiceServer) DeleteStaticMapping(context.Context, *DeleteStaticMappingRequest) (*DeleteStaticMappingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteStaticMapping not implemented")
 }
 func (UnimplementedPfsenseApiServiceServer) AddAliasAddress(context.Context, *AddAliasAddressRequest) (*AddAliasAddressResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddAliasAddress not implemented")
@@ -647,6 +669,24 @@ func _PfsenseApiService_RenameStaticMapping_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PfsenseApiService_DeleteStaticMapping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteStaticMappingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PfsenseApiServiceServer).DeleteStaticMapping(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PfsenseApiService_DeleteStaticMapping_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PfsenseApiServiceServer).DeleteStaticMapping(ctx, req.(*DeleteStaticMappingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PfsenseApiService_AddAliasAddress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddAliasAddressRequest)
 	if err := dec(in); err != nil {
@@ -819,6 +859,10 @@ var PfsenseApiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RenameStaticMapping",
 			Handler:    _PfsenseApiService_RenameStaticMapping_Handler,
+		},
+		{
+			MethodName: "DeleteStaticMapping",
+			Handler:    _PfsenseApiService_DeleteStaticMapping_Handler,
 		},
 		{
 			MethodName: "AddAliasAddress",

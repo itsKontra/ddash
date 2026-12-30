@@ -5,6 +5,13 @@ Release moves **Unreleased** under its tag ([releasing](releasing.md)).
 
 ## Unreleased
 
+- An Adopted Device has **Remove…** beside Rename, in its Devices row and
+  on its page: it deletes the reservation on pfSense, takes the address
+  out of the bypass and No Internet aliases and turns its ad-blocking back
+  on. A Device still on the network comes back as a New Device. **Before
+  using it**, give pfSense's `ddash` user the privilege
+  `api-v2-services-dhcp-server-static-mapping-delete`.
+
 - energy-api is **degraded** with "The Victron hasn't reported for 15 min"
   when the Victron stops reporting while the inverter still does (and the
   other way round), and sends one Notification when it goes quiet and one

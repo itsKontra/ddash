@@ -376,12 +376,8 @@ func (w *writes) staticMappingRoundTrip(ctx context.Context) (string, error) {
 	if m == nil || m.GetIp() != w.ip.String() || m.GetDescription() != renamed {
 		return "", fmt.Errorf("after the rename pfSense holds %v, want %s at %s named %q", m, SmokeMAC, w.ip, renamed)
 	}
-	removed, err := w.deleteStaticMapping(ctx)
-	if err != nil {
-		return "", err
-	}
-	if removed == "" {
-		return "", fmt.Errorf("the static mapping of %s was gone before its delete", SmokeMAC)
+	if _, err := w.pf.DeleteStaticMapping(ctx, &pfsenseapipb.DeleteStaticMappingRequest{Interface: iface, Mac: SmokeMAC}); err != nil {
+		return "", fmt.Errorf("DeleteStaticMapping: %w", err)
 	}
 	left, err := w.rawStaticMappings(ctx)
 	if err != nil {
@@ -478,9 +474,9 @@ func findMAC(servers []rawServer, mac string) (iface string, id int, found bool)
 	return "", -1, false
 }
 
-// deleteStaticMapping deletes SmokeMAC's static mapping with a raw DELETE
-// (pfsense-api has no Action for it), looking its id up right before, and
-// makes sure the change is applied.
+// deleteStaticMapping deletes SmokeMAC's static mapping, if there is one,
+// with a raw DELETE, looking its id up right before, and makes sure the
+// change is applied: the cleanup doesn't lean on the Action under test.
 func (w *writes) deleteStaticMapping(ctx context.Context) (string, error) {
 	servers, err := w.rawStaticMappings(ctx)
 	if err != nil {
