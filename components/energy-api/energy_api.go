@@ -86,8 +86,11 @@ type component struct {
 	filling sync.Mutex
 
 	// db is nil while not set up.
-	db     *influx
+	db *influx
+	// prices are the configured ones, nil without a buy price.
 	prices *pb.Prices
+	// rates are the bucket's monthly feed-in rates.
+	rates *sdk.Cache[[]rate]
 	// capacity is the battery's usable kWh, nil while not configured.
 	capacity *float64
 	// reserve is the battery's backup reserve in %, nil while not configured.
@@ -145,6 +148,7 @@ func (c *component) Start(ctx context.Context, env *sdk.Env, cfg *pb.EnergyApiCo
 	c.reserve = reserve
 	c.flow = sdk.Cached(sdk.TTLFast, c.readFlow)
 	c.first = sdk.Cached(24*time.Hour, c.readFirst)
+	c.rates = sdk.Cached(sdk.TTLSlow, c.readRates)
 	c.periods = map[string]cachedPeriod{}
 	c.log = env.Log
 	c.ctx, c.notify, c.publicURL = ctx, sdk.Notifications(env), strings.TrimSuffix(env.PublicURL, "/")
@@ -374,7 +378,6 @@ func (c *component) readPeriod(ctx context.Context, p period, now time.Time) (*p
 		From:     timestamppb.New(p.from),
 		To:       timestamppb.New(p.to),
 		Previous: p.previous(),
-		Prices:   c.prices,
 	}
 	if p.to.Before(now) {
 		resp.Next = p.next()
@@ -386,6 +389,7 @@ func (c *component) readPeriod(ctx context.Context, p period, now time.Time) (*p
 	var powers []row
 	var hours []hour
 	var first time.Time
+	var rates []rate
 	g, gctx := errgroup.WithContext(ctx)
 	if p.from.Before(stop) {
 		db := c.db
@@ -404,6 +408,12 @@ func (c *component) readPeriod(ctx context.Context, p period, now time.Time) (*p
 		first, err = c.first.Get(gctx)
 		return err
 	})
+	if c.prices != nil {
+		g.Go(func() (err error) {
+			rates, err = c.rates.Get(gctx)
+			return err
+		})
+	}
 	if err := g.Wait(); err != nil {
 		return nil, err
 	}
@@ -428,11 +438,19 @@ func (c *component) readPeriod(ctx context.Context, p period, now time.Time) (*p
 	}
 
 	// Counters, loads and flows: the hours'. In a zone whose offset isn't whole
-	// hours, the hour a period begins in counts to its first bucket.
+	// hours, the hour a period begins in counts to its first bucket. An
+	// hour's export earns its month's rate.
+	var fed feedIn
 	for _, h := range hours {
 		if t := at(latest(h.at, p.from)); t != nil {
 			sum(t, h.t)
+			if c.prices != nil {
+				t.Revenue += fed.add(h.t.GridExport, rateAt(rates, h.at, c.prices.Sell))
+			}
 		}
+	}
+	if c.prices != nil {
+		resp.Prices = fed.prices(c.prices.Buy, rateAt(rates, stop.Add(-time.Second), c.prices.Sell))
 	}
 
 	// A day's or week's curve.
@@ -464,7 +482,8 @@ func (c *component) readPeriod(ctx context.Context, p period, now time.Time) (*p
 	return resp, nil
 }
 
-// finish derives a bucket's consumption and money from its energy. Its
+// finish derives a bucket's consumption, cost and savings from its energy
+// and revenue. Its
 // savings are its own use (solar and battery to the use) less what the
 // grid charged into the battery: that energy was bought, and counts once.
 func (c *component) finish(t *pb.Totals) {
@@ -472,7 +491,6 @@ func (c *component) finish(t *pb.Totals) {
 	if c.prices != nil {
 		f := t.Flows
 		t.Cost = t.GridImport * c.prices.Buy
-		t.Revenue = t.GridExport * c.prices.Sell
 		t.Savings = (f.SolarUsed+f.BatteryUsed-f.GridBattery)*c.prices.Buy + t.Revenue
 	}
 }

@@ -234,7 +234,7 @@ var (
 
 // reduce is how a query reduces each field: to windows of every with fn
 // ("mean" or "last"), or with every zero to one value by fn ("last" or
-// "first"). A bounded query drops implausible readings before reducing;
+// "first"), or without fn not at all. A bounded query drops implausible readings before reducing;
 // that keeps InfluxDB from reducing in its storage engine, which is ~100×
 // faster, so a long range is read unbounded and judged after.
 type reduce struct {
@@ -266,7 +266,7 @@ func flux(bucket string, from, to time.Time, fields []series, r reduce) string {
 	}
 	if r.every > 0 {
 		fmt.Fprintf(&b, "  |> aggregateWindow(every: %s, fn: %s, createEmpty: false, timeSrc: \"_start\")\n", fluxDuration(r.every), r.fn)
-	} else {
+	} else if r.fn != "" {
 		fmt.Fprintf(&b, "  |> %s()\n", r.fn)
 	}
 	b.WriteString(`  |> keep(columns: ["_time", "_field", "_value"])` + "\n")

@@ -207,8 +207,12 @@ Do these by hand, in order, before first use.
       on that bucket only. Enter the address (e.g.
       `https://influxdb.home.example`), the token and the bucket (default
       `PV`) in energy-api's config, and the grid price and feed-in tariff in
-      € per kWh to see costs. ddash only reads: the token can't change a
-      reading. ddash needs HTTPS to InfluxDB.
+      € per kWh to see costs. For a feed-in rate that changes monthly, as
+      OeMAG's does, write the rates to the same bucket: measurement `oemag`,
+      one point a month at midnight in Vienna on the 1st, with the fields
+      `ct` (ct/kWh) and `published` (`false` for an estimate). The export is
+      then counted at them, and the feed-in tariff is only the fallback. ddash only reads:
+      the token can't change a reading. ddash needs HTTPS to InfluxDB.
 - [ ] Telegram (optional, a Notification channel beside or instead of
       ntfy): install the **Telegram** Plugin in Plugins; its telegram-api
       config form opens.

@@ -7,7 +7,9 @@
 // energy-api reads the house's photovoltaic, grid, battery and consumption
 // data, read-only, from the InfluxDB v2 bucket Telegraf writes it to: the
 // Huawei SUN2000 inverter and its grid meter (measurements "kW" and "kWh")
-// and the Victron GX (measurement "victron"). It never writes to InfluxDB.
+// and the Victron GX (measurement "victron"). Where the bucket has monthly
+// feed-in rates (measurement "oemag"), the export is counted at them. It
+// never writes to InfluxDB.
 //
 // Implausible readings are left out: a power beyond ±25 kW (the meter's
 // "invalid" sentinel reads 2147483.647), and a counter step that goes
@@ -103,7 +105,10 @@ type EnergyApiConfig struct {
 	// What a kWh from the grid costs, in € with a decimal point; empty
 	// leaves costs out.
 	BuyPrice string `protobuf:"bytes,4,opt,name=buy_price,json=buyPrice,proto3" json:"buy_price,omitempty"`
-	// What a kWh fed into the grid earns, in € with a decimal point.
+	// What a kWh fed into the grid earns, in € with a decimal point, where
+	// the bucket has no monthly rate for it (measurement "oemag": the fields
+	// "ct" in ct/kWh and "published", one point a month at midnight in
+	// Vienna on its 1st).
 	SellPrice string `protobuf:"bytes,5,opt,name=sell_price,json=sellPrice,proto3" json:"sell_price,omitempty"`
 	// The battery's usable capacity in kWh, with a decimal point; empty
 	// leaves the time to empty or full out.
@@ -747,7 +752,7 @@ type Totals struct {
 	// of the use, less the house, the heat pump and the battery's losses,
 	// is unmetered.
 	Unsplit float64 `protobuf:"fixed64,13,opt,name=unsplit,proto3" json:"unsplit,omitempty"`
-	// import × buy price, and export × sell price.
+	// import × buy price, and each hour's export × its month's feed-in rate.
 	Cost    float64 `protobuf:"fixed64,9,opt,name=cost,proto3" json:"cost,omitempty"`
 	Revenue float64 `protobuf:"fixed64,10,opt,name=revenue,proto3" json:"revenue,omitempty"`
 	// What the PV system saved: what the house used of its own (solar and
@@ -1085,8 +1090,15 @@ func (x *Sample) GetSocPct() float64 {
 type Prices struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// € per kWh.
-	Buy           float64 `protobuf:"fixed64,1,opt,name=buy,proto3" json:"buy,omitempty"`
-	Sell          float64 `protobuf:"fixed64,2,opt,name=sell,proto3" json:"sell,omitempty"`
+	Buy float64 `protobuf:"fixed64,1,opt,name=buy,proto3" json:"buy,omitempty"`
+	// What the period's export earned per kWh: its average where the rate
+	// changed in it; without any export, the rate at its end.
+	Sell float64 `protobuf:"fixed64,2,opt,name=sell,proto3" json:"sell,omitempty"`
+	// Whether sell is an average over more than one rate.
+	SellAveraged bool `protobuf:"varint,3,opt,name=sell_averaged,json=sellAveraged,proto3" json:"sell_averaged,omitempty"`
+	// Whether part of the export was counted at a rate that isn't published
+	// yet: the bucket's estimate, or the last rate known before it.
+	SellEstimated bool `protobuf:"varint,4,opt,name=sell_estimated,json=sellEstimated,proto3" json:"sell_estimated,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1135,19 +1147,33 @@ func (x *Prices) GetSell() float64 {
 	return 0
 }
 
+func (x *Prices) GetSellAveraged() bool {
+	if x != nil {
+		return x.SellAveraged
+	}
+	return false
+}
+
+func (x *Prices) GetSellEstimated() bool {
+	if x != nil {
+		return x.SellEstimated
+	}
+	return false
+}
+
 var File_energy_api_energy_api_proto protoreflect.FileDescriptor
 
 const file_energy_api_energy_api_proto_rawDesc = "" +
 	"\n" +
-	"\x1benergy-api/energy_api.proto\x12\x0fddash.energyapi\x1a\x19ddash/config/config.proto\x1a\x13ddash/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcc\a\n" +
+	"\x1benergy-api/energy_api.proto\x12\x0fddash.energyapi\x1a\x19ddash/config/config.proto\x1a\x13ddash/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcc\b\n" +
 	"\x0fEnergyApiConfig\x12I\n" +
 	"\x03url\x18\x01 \x01(\tB7\x9a\xb5\x183\x1a\x10InfluxDB address*\x1dhttps://influxdb.home.example8\x01R\x03url\x12j\n" +
 	"\x05token\x18\x02 \x01(\tBT\x9a\xb5\x18P\x10\x01\x1a\tAPI token\"AA read-only token for the bucket. ddash never writes to InfluxDB.R\x05token\x12%\n" +
 	"\x06bucket\x18\x03 \x01(\tB\b\x9a\xb5\x18\x04\n" +
 	"\x02PVH\x00R\x06bucket\x88\x01\x01\x12\x95\x01\n" +
-	"\tbuy_price\x18\x04 \x01(\tBx\x9a\xb5\x18t\x1a\x14Grid price (€/kWh)\"TWhat a kWh bought from the grid costs, taxes included. Leave empty to show no costs.*\x060.2418R\bbuyPrice\x12k\n" +
+	"\tbuy_price\x18\x04 \x01(\tBx\x9a\xb5\x18t\x1a\x14Grid price (€/kWh)\"TWhat a kWh bought from the grid costs, taxes included. Leave empty to show no costs.*\x060.2418R\bbuyPrice\x12\xea\x01\n" +
 	"\n" +
-	"sell_price\x18\x05 \x01(\tBL\x9a\xb5\x18H\x1a\x18Feed-in tariff (€/kWh)\"#What a kWh fed into the grid earns.*\a0.05786R\tsellPrice\x12\xd3\x01\n" +
+	"sell_price\x18\x05 \x01(\tB\xca\x01\x9a\xb5\x18\xc5\x01\x1a!Fallback feed-in tariff (€/kWh)\"\x96\x01Only a fallback: what a kWh fed into the grid earns where the bucket has no monthly OeMAG rates. With them, their rate for each month is used instead.*\a0.05786R\tsellPrice\x12\xd3\x01\n" +
 	"\x10battery_capacity\x18\x06 \x01(\tB\xa7\x01\x9a\xb5\x18\xa2\x01\x1a\x16Battery capacity (kWh)\"\x83\x01The battery's usable capacity, to estimate how long it lasts or takes to fill at the current rate. Leave empty to show no estimate.*\x0210R\x0fbatteryCapacity\x12\xf4\x01\n" +
 	"\x0fbattery_reserve\x18\a \x01(\tB\xca\x01\x9a\xb5\x18\xc5\x01\x1a\x1aBattery backup reserve (%)\"\xa2\x01The charge the battery keeps for a grid outage and isn't discharged below, from 0 to 99, so the time it lasts counts down to it. Leave empty to count down to 0 %.*\x0215R\x0ebatteryReserveB\t\n" +
 	"\a_bucket\"\x10\n" +
@@ -1244,10 +1270,12 @@ const file_energy_api_energy_api_proto_rawDesc = "" +
 	"\x05power\x18\x02 \x01(\v2\x16.ddash.energyapi.PowerR\x05power\x12\x1c\n" +
 	"\asoc_pct\x18\x03 \x01(\x01H\x00R\x06socPct\x88\x01\x01B\n" +
 	"\n" +
-	"\b_soc_pct\".\n" +
+	"\b_soc_pct\"z\n" +
 	"\x06Prices\x12\x10\n" +
 	"\x03buy\x18\x01 \x01(\x01R\x03buy\x12\x12\n" +
-	"\x04sell\x18\x02 \x01(\x01R\x04sell*X\n" +
+	"\x04sell\x18\x02 \x01(\x01R\x04sell\x12#\n" +
+	"\rsell_averaged\x18\x03 \x01(\bR\fsellAveraged\x12%\n" +
+	"\x0esell_estimated\x18\x04 \x01(\bR\rsellEstimated*X\n" +
 	"\x04Span\x12\x14\n" +
 	"\x10SPAN_UNSPECIFIED\x10\x00\x12\f\n" +
 	"\bSPAN_DAY\x10\x01\x12\r\n" +
