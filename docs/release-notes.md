@@ -9,7 +9,8 @@ Release moves **Unreleased** under its tag ([releasing](releasing.md)).
   month's own rate, where the InfluxDB bucket has OeMAG's monthly rates
   (measurement `oemag`, see [deployment](deployment.md)). The ledger shows
   the period's average rate, and says while a rate is still an estimate.
-  A bucket without them keeps using energy-api's **Feed-in tariff**.
+  energy-api's feed-in tariff is now the **Fallback feed-in tariff**, used
+  only where the bucket has no rates.
   **Check** energy-api's **Grid price** is what a kWh really costs, grid
   fees and VAT included.
 

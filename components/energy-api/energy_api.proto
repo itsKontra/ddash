@@ -47,9 +47,9 @@ message EnergyApiConfig {
   // "ct" in ct/kWh and "published", one point a month at midnight in
   // Vienna on its 1st).
   string sell_price = 5 [(ddash.config.field) = {
-    label: "Feed-in tariff (€/kWh)"
+    label: "Fallback feed-in tariff (€/kWh)"
     placeholder: "0.05786"
-    help: "What a kWh fed into the grid earns. Only used where the bucket has no monthly OeMAG rates."
+    help: "Only a fallback: what a kWh fed into the grid earns where the bucket has no monthly OeMAG rates. With them, their rate for each month is used instead."
   }];
   // The battery's usable capacity in kWh, with a decimal point; empty
   // leaves the time to empty or full out.

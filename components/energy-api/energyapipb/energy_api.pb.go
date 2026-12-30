@@ -1165,15 +1165,15 @@ var File_energy_api_energy_api_proto protoreflect.FileDescriptor
 
 const file_energy_api_energy_api_proto_rawDesc = "" +
 	"\n" +
-	"\x1benergy-api/energy_api.proto\x12\x0fddash.energyapi\x1a\x19ddash/config/config.proto\x1a\x13ddash/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x85\b\n" +
+	"\x1benergy-api/energy_api.proto\x12\x0fddash.energyapi\x1a\x19ddash/config/config.proto\x1a\x13ddash/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcc\b\n" +
 	"\x0fEnergyApiConfig\x12I\n" +
 	"\x03url\x18\x01 \x01(\tB7\x9a\xb5\x183\x1a\x10InfluxDB address*\x1dhttps://influxdb.home.example8\x01R\x03url\x12j\n" +
 	"\x05token\x18\x02 \x01(\tBT\x9a\xb5\x18P\x10\x01\x1a\tAPI token\"AA read-only token for the bucket. ddash never writes to InfluxDB.R\x05token\x12%\n" +
 	"\x06bucket\x18\x03 \x01(\tB\b\x9a\xb5\x18\x04\n" +
 	"\x02PVH\x00R\x06bucket\x88\x01\x01\x12\x95\x01\n" +
-	"\tbuy_price\x18\x04 \x01(\tBx\x9a\xb5\x18t\x1a\x14Grid price (€/kWh)\"TWhat a kWh bought from the grid costs, taxes included. Leave empty to show no costs.*\x060.2418R\bbuyPrice\x12\xa3\x01\n" +
+	"\tbuy_price\x18\x04 \x01(\tBx\x9a\xb5\x18t\x1a\x14Grid price (€/kWh)\"TWhat a kWh bought from the grid costs, taxes included. Leave empty to show no costs.*\x060.2418R\bbuyPrice\x12\xea\x01\n" +
 	"\n" +
-	"sell_price\x18\x05 \x01(\tB\x83\x01\x9a\xb5\x18\x7f\x1a\x18Feed-in tariff (€/kWh)\"ZWhat a kWh fed into the grid earns. Only used where the bucket has no monthly OeMAG rates.*\a0.05786R\tsellPrice\x12\xd3\x01\n" +
+	"sell_price\x18\x05 \x01(\tB\xca\x01\x9a\xb5\x18\xc5\x01\x1a!Fallback feed-in tariff (€/kWh)\"\x96\x01Only a fallback: what a kWh fed into the grid earns where the bucket has no monthly OeMAG rates. With them, their rate for each month is used instead.*\a0.05786R\tsellPrice\x12\xd3\x01\n" +
 	"\x10battery_capacity\x18\x06 \x01(\tB\xa7\x01\x9a\xb5\x18\xa2\x01\x1a\x16Battery capacity (kWh)\"\x83\x01The battery's usable capacity, to estimate how long it lasts or takes to fill at the current rate. Leave empty to show no estimate.*\x0210R\x0fbatteryCapacity\x12\xf4\x01\n" +
 	"\x0fbattery_reserve\x18\a \x01(\tB\xca\x01\x9a\xb5\x18\xc5\x01\x1a\x1aBattery backup reserve (%)\"\xa2\x01The charge the battery keeps for a grid outage and isn't discharged below, from 0 to 99, so the time it lasts counts down to it. Leave empty to count down to 0 %.*\x0215R\x0ebatteryReserveB\t\n" +
 	"\a_bucket\"\x10\n" +

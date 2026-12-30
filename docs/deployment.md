@@ -211,7 +211,7 @@ Do these by hand, in order, before first use.
       OeMAG's does, write the rates to the same bucket: measurement `oemag`,
       one point a month at midnight in Vienna on the 1st, with the fields
       `ct` (ct/kWh) and `published` (`false` for an estimate). The export is
-      then counted at them instead of the feed-in tariff. ddash only reads:
+      then counted at them, and the feed-in tariff is only the fallback. ddash only reads:
       the token can't change a reading. ddash needs HTTPS to InfluxDB.
 - [ ] Telegram (optional, a Notification channel beside or instead of
       ntfy): install the **Telegram** Plugin in Plugins; its telegram-api
