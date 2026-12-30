@@ -104,20 +104,53 @@ export function RenameForm({ device: d, onDone }: { device: Device; onDone: () =
   );
 }
 
+/** Removing an Adopted Device, asking first; the caller shows its error. */
+export function useRemoveDevice(d: Device) {
+  const { run, pending, error } = useAction(NetworkService.method.removeDevice);
+  const ip = d.reservation?.ip ?? d.ip;
+  const remove = () =>
+    run(
+      { mac: d.mac },
+      {
+        confirm: {
+          title: `Remove ${nameOf(d)}?`,
+          text: `Deletes its reservation of ${ip} on the firewall, and resets its internet path and ad-blocking. If it is still on the network, it comes back as a New Device. The firewall's DHCP server restarts, a few seconds' blip.`,
+          action: "Remove",
+        },
+      },
+    );
+  return { remove, pending, error };
+}
+
 /**
  * A Device's naming Action, the same on its Page and in its Devices row's
  * strip: Rename for an Adopted Device (onRename turns the caller's view
- * into a RenameForm), or Adopt… for a New one, opening its Sheet. The
+ * into a RenameForm) with Remove beside it, or Adopt… for a New one, opening its Sheet. The
  * Sheet stays mounted past the Adopt, so it animates out.
  */
-export function DeviceAction({ device: d, onRename, focus }: { device: Device; onRename: () => void; focus?: boolean }) {
+export function DeviceAction({
+  device: d,
+  onRename,
+  removal,
+  focus,
+}: {
+  device: Device;
+  onRename: () => void;
+  removal: ReturnType<typeof useRemoveDevice>;
+  focus?: boolean;
+}) {
   const [adopting, setAdopting] = useState(false);
   return (
     <>
       {d.adopted ? (
-        <Button size="sm" variant="ghost" icon="pencil" autoFocus={focus} onClick={onRename}>
-          Rename
-        </Button>
+        <>
+          <Button size="sm" variant="ghost" icon="pencil" autoFocus={focus} onClick={onRename}>
+            Rename
+          </Button>
+          <Button size="sm" variant="ghost" icon="trash" disabled={removal.pending} onClick={() => void removal.remove()}>
+            Remove…
+          </Button>
+        </>
       ) : (
         <Button size="sm" icon="badge-check" onClick={() => setAdopting(true)}>
           Adopt…

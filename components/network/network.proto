@@ -124,10 +124,19 @@ service NetworkService {
     option (ddash.action) = {};
   }
   // RenameDevice renames an Adopted Device: its static mapping's
-  // description. Its address and reservation stay as they are; changing or
-  // removing them is done in pfSense.
+  // description. Its address and reservation stay as they are; changing the
+  // address is done in pfSense.
   rpc RenameDevice(RenameDeviceRequest) returns (RenameDeviceResponse) {
     option (ddash.action) = {};
+  }
+  // RemoveDevice undoes Adopt: it deletes the Device's static mapping,
+  // then takes its address out of the bypass and block aliases and turns
+  // its ad-blocking back on, so the address's next holder inherits none of
+  // it. A Device still on the network is a New Device again once it holds
+  // a lease. When the mapping can't be deleted nothing else changes; when
+  // what follows fails, the error says what is left on the address.
+  rpc RemoveDevice(RemoveDeviceRequest) returns (RemoveDeviceResponse) {
+    option (ddash.action) = {disruptive: true};
   }
   // SetInternetPath moves a Device's own address out of the alias of its
   // path and into the alias of the new one (none for Tunnelled), with one
@@ -236,6 +245,13 @@ message RenameDeviceRequest {
 message RenameDeviceResponse {
   Device device = 1;
 }
+
+message RemoveDeviceRequest {
+  // The Adopted Device's MAC.
+  string mac = 1;
+}
+
+message RemoveDeviceResponse {}
 
 message ListDevicesRequest {}
 

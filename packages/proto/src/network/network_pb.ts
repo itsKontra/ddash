@@ -18,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file network/network.proto.
  */
 export const file_network_network: GenFile = /*@__PURE__*/
-  fileDesc("ChVuZXR3b3JrL25ldHdvcmsucHJvdG8SDWRkYXNoLm5ldHdvcmsioAkKDU5ldHdvcmtDb25maWcSiwEKDGJ5cGFzc19hbGlhcxgBIAEoCUJ1mrUYcRoMQnlwYXNzIGFsaWFzIkZUaGUgZmlyZXdhbGwgYWxpYXMgd2hvc2UgbWVtYmVycyBza2lwIHRoZSBWUE4gVHVubmVsIChEaXJlY3QgRGV2aWNlcykuMAFSF3Bmc2Vuc2UtYXBpLkxpc3RBbGlhc2VzEqIBCg5yZXNlcnZlZF9yYW5nZRgCIAEoCUKJAZq1GIQBGg5SZXNlcnZlZCByYW5nZSJVV2hlcmUgQWRvcHQgcGlja3MgYSBOZXcgRGV2aWNlJ3MgcmVzZXJ2ZWQgYWRkcmVzcy4gSXQgbXVzdCBsaWUgb3V0c2lkZSB0aGUgREhDUCBwb29sLioXMTk4LjE4LjEuMjAtMTk4LjE4LjEuNDkwATgFEtIBCgtibG9ja19hbGlhcxgDIAEoCUK8AZq1GLcBGhFObyBJbnRlcm5ldCBhbGlhcyKIAVRoZSBmaXJld2FsbCBhbGlhcyB3aG9zZSBtZW1iZXJzIG1heSBub3QgcmVhY2ggdGhlIGludGVybmV0IChObyBJbnRlcm5ldCBEZXZpY2VzKS4gQ3JlYXRlIHRoZSBhbGlhcyBhbmQgaXRzIGJsb2NrIHJ1bGUgaW4gcGZTZW5zZSBmaXJzdC5SF3Bmc2Vuc2UtYXBpLkxpc3RBbGlhc2VzEuYBChZyZW1vdGVfYWNjZXNzX2VuZHBvaW50GAQgASgJQsUBmrUYwAEaFlJlbW90ZSBBY2Nlc3MgZW5kcG9pbnQijgFUaGUgcHVibGljIGhvc3RuYW1lIChvciBhZGRyZXNzKSBhIG5ldyBSZW1vdGUgQWNjZXNzIGRldmljZSBkaWFscywgd2l0aCA6cG9ydCB3aGVuIGl0IGlzbid0IHRoZSB0dW5uZWwncyBsaXN0ZW4gcG9ydC4gTmVlZGVkIGZvciBBZGQgYSBkZXZpY2UuKhV2cG4uZXhhbXBsZS5vcmc6NTE4MjASoQEKEXJlbW90ZV9hY2Nlc3NfZG5zGAUgAygJQoUBmrUYgAEaEVJlbW90ZSBBY2Nlc3MgRE5TImlUaGUgRE5TIHNlcnZlcnMgYSBuZXcgUmVtb3RlIEFjY2VzcyBkZXZpY2UgdXNlcywgZS5nLiBBZEd1YXJkJ3MgYWRkcmVzcy4gRW1wdHk6IHRoZSBkZXZpY2Uga2VlcHMgaXRzIG93bi44AxL5AQoUcmVtb3RlX2FjY2Vzc19yb3V0ZXMYBiADKAlC2gGatRjVARoUUmVtb3RlIEFjY2VzcyByb3V0ZXMiugFXaGF0IGEgbmV3IFJlbW90ZSBBY2Nlc3MgZGV2aWNlIHNlbmRzIHRocm91Z2ggdGhlIHR1bm5lbCAoQWxsb3dlZElQcykuIEVtcHR5OiB0aGUgZmlyZXdhbGwncyBpbnRlcm5hbCBzdWJuZXRzICh0aG9zZSB3aXRob3V0IGEgZ2F0ZXdheSksIHNvIG9ubHkgaG9tZSB0cmFmZmljOyAwLjAuMC4wLzAgc2VuZHMgZXZlcnl0aGluZy44BCJQChZTZXRJbnRlcm5ldFBhdGhSZXF1ZXN0EgsKA21hYxgBIAEoCRIpCgRwYXRoGAIgASgOMhsuZGRhc2gubmV0d29yay5JbnRlcm5ldFBhdGgiQAoXU2V0SW50ZXJuZXRQYXRoUmVzcG9uc2USJQoGZGV2aWNlGAEgASgLMhUuZGRhc2gubmV0d29yay5EZXZpY2UiKgoVR2V0TmV0d29ya0luZm9SZXF1ZXN0EhEKCWFkZHJlc3NlcxgBIAMoCSJaChZHZXROZXR3b3JrSW5mb1Jlc3BvbnNlEikKBWluZm9zGAEgAygLMhouZGRhc2gubmV0d29yay5OZXR3b3JrSW5mbxIVCg1hZGd1YXJkX2Vycm9yGAIgASgJIo4BCgtOZXR3b3JrSW5mbxIPCgdhZGRyZXNzGAEgASgJEjIKDWludGVybmV0X3BhdGgYAiABKA4yGy5kZGFzaC5uZXR3b3JrLkludGVybmV0UGF0aBITCgthZHNfYWxsb3dlZBgDIAEoCBIlCgZkZXZpY2UYBCABKAsyFS5kZGFzaC5uZXR3b3JrLkRldmljZSI0ChRTZXRBZEJsb2NraW5nUmVxdWVzdBILCgNtYWMYASABKAkSDwoHZW5hYmxlZBgCIAEoCCI+ChVTZXRBZEJsb2NraW5nUmVzcG9uc2USJQoGZGV2aWNlGAEgASgLMhUuZGRhc2gubmV0d29yay5EZXZpY2UiHAoaTmV4dFJlc2VydmVkQWRkcmVzc1JlcXVlc3QiQQobTmV4dFJlc2VydmVkQWRkcmVzc1Jlc3BvbnNlEgoKAmlwGAEgASgJEhYKDnJlc2VydmVkX3JhbmdlGAIgASgJIjsKEkFkb3B0RGV2aWNlUmVxdWVzdBILCgNtYWMYASABKAkSDAoEbmFtZRgCIAEoCRIKCgJpcBgDIAEoCSI8ChNBZG9wdERldmljZVJlc3BvbnNlEiUKBmRldmljZRgBIAEoCzIVLmRkYXNoLm5ldHdvcmsuRGV2aWNlIjAKE1JlbmFtZURldmljZVJlcXVlc3QSCwoDbWFjGAEgASgJEgwKBG5hbWUYAiABKAkiPQoUUmVuYW1lRGV2aWNlUmVzcG9uc2USJQoGZGV2aWNlGAEgASgLMhUuZGRhc2gubmV0d29yay5EZXZpY2UiFAoSTGlzdERldmljZXNSZXF1ZXN0In8KE0xpc3REZXZpY2VzUmVzcG9uc2USJgoHZGV2aWNlcxgBIAMoCzIVLmRkYXNoLm5ldHdvcmsuRGV2aWNlEhQKDGJ5cGFzc19hbGlhcxgCIAEoCRIVCg1hZGd1YXJkX2Vycm9yGAMgASgJEhMKC2Jsb2NrX2FsaWFzGAQgASgJIrQCCgZEZXZpY2USCwoDbWFjGAEgASgJEgwKBG5hbWUYAiABKAkSCgoCaXAYAyABKAkSDgoGb25saW5lGAQgASgIEg8KB2Fkb3B0ZWQYBSABKAgSMgoNaW50ZXJuZXRfcGF0aBgLIAEoDjIbLmRkYXNoLm5ldHdvcmsuSW50ZXJuZXRQYXRoEikKBWxlYXNlGAcgASgLMhouZGRhc2gubmV0d29yay5EZXZpY2VMZWFzZRIvCgtyZXNlcnZhdGlvbhgIIAEoCzIaLmRkYXNoLm5ldHdvcmsuUmVzZXJ2YXRpb24SKwoHYWxpYXNlcxgJIAMoCzIaLmRkYXNoLm5ldHdvcmsuRGV2aWNlQWxpYXMSFwoPYWRfYmxvY2tpbmdfb2ZmGAogASgISgQIBhAHUgZkaXJlY3QigwEKC0RldmljZUxlYXNlEgoKAmlwGAEgASgJEhAKCGhvc3RuYW1lGAIgASgJEhEKCWludGVyZmFjZRgDIAEoCRIOCgZzdGFydHMYBCABKAkSDAoEZW5kcxgFIAEoCRIOCgZzdGF0dXMYBiABKAkSFQoNb25saW5lX3N0YXR1cxgHIAEoCSJTCgtSZXNlcnZhdGlvbhIRCglpbnRlcmZhY2UYASABKAkSCgoCaXAYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkiMAoLRGV2aWNlQWxpYXMSDAoEbmFtZRgBIAEoCRITCgtkZXNjcmlwdGlvbhgCIAEoCSJBChRHZXRUaHJvdWdocHV0UmVxdWVzdBIpCgVzaW5jZRgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiWAoVR2V0VGhyb3VnaHB1dFJlc3BvbnNlEjAKB3NhbXBsZXMYASADKAsyHy5kZGFzaC5uZXR3b3JrLlRocm91Z2hwdXRTYW1wbGUSDQoFZXJyb3IYAiABKAkiwAEKEFRocm91Z2hwdXRTYW1wbGUSJgoCYXQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KF3dhbl9pbl9ieXRlc19wZXJfc2Vjb25kGAIgASgBEiAKGHdhbl9vdXRfYnl0ZXNfcGVyX3NlY29uZBgDIAEoARIfChdsYW5faW5fYnl0ZXNfcGVyX3NlY29uZBgEIAEoARIgChhsYW5fb3V0X2J5dGVzX3Blcl9zZWNvbmQYBSABKAEiKgoaQWRkUmVtb3RlQWNjZXNzUGVlclJlcXVlc3QSDAoEbmFtZRgBIAEoCSJ1ChtBZGRSZW1vdGVBY2Nlc3NQZWVyUmVzcG9uc2USLQoEcGVlchgBIAEoCzIfLmRkYXNoLm5ldHdvcmsuUmVtb3RlQWNjZXNzUGVlchIWCgZjb25maWcYAiABKAlCBpq1GAIQARIPCgd3YXJuaW5nGAMgASgJIhgKFkdldFJlbW90ZUFjY2Vzc1JlcXVlc3QilAEKF0dldFJlbW90ZUFjY2Vzc1Jlc3BvbnNlEg4KBnR1bm5lbBgBIAEoCRIRCglpbnRlcmZhY2UYAiABKAkSLgoFcGVlcnMYAyADKAsyHy5kZGFzaC5uZXR3b3JrLlJlbW90ZUFjY2Vzc1BlZXISDQoFZXJyb3IYBCABKAkSFwoPYWRkX3VuYXZhaWxhYmxlGAUgASgJItoBChBSZW1vdGVBY2Nlc3NQZWVyEgwKBG5hbWUYASABKAkSEgoKcHVibGljX2tleRgCIAEoCRIRCglhZGRyZXNzZXMYAyADKAkSEAoIZW5kcG9pbnQYBCABKAkSNAoQbGF0ZXN0X2hhbmRzaGFrZRgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIcnhfYnl0ZXMYBiABKAQSEAoIdHhfYnl0ZXMYByABKAQSJQoHcmVhY2hlcxgIIAMoCzIULmRkYXNoLm5ldHdvcmsuUmVhY2giWgoFUmVhY2gSEwoLZGVzdGluYXRpb24YASABKAkSDQoFbGFiZWwYAiABKAkSEAoIcHJvdG9jb2wYAyABKAkSDQoFcG9ydHMYBCABKAkSDAoEcnVsZRgFIAEoCSIVChNHZXRWcG5UdW5uZWxSZXF1ZXN0IocBChRHZXRWcG5UdW5uZWxSZXNwb25zZRIhCgR0aWVyGAEgASgOMhMuZGRhc2gubmV0d29yay5UaWVyEg0KBWdyb3VwGAIgASgJEi4KCGdhdGV3YXlzGAMgAygLMhwuZGRhc2gubmV0d29yay5UdW5uZWxHYXRld2F5Eg0KBWVycm9yGAQgASgJIqoBCg1UdW5uZWxHYXRld2F5EgwKBG5hbWUYASABKAkSDAoEdGllchgCIAEoBRIKCgJ1cBgDIAEoCBIOCgZzdGF0dXMYBCABKAkSEQoJc3Vic3RhdHVzGAUgASgJEhUKCGRlbGF5X21zGAYgASgBSACIAQESGQoMbG9zc19wZXJjZW50GAcgASgBSAGIAQFCCwoJX2RlbGF5X21zQg8KDV9sb3NzX3BlcmNlbnQqgwEKDEludGVybmV0UGF0aBIdChlJTlRFUk5FVF9QQVRIX1VOU1BFQ0lGSUVEEAASGwoXSU5URVJORVRfUEFUSF9UVU5ORUxMRUQQARIYChRJTlRFUk5FVF9QQVRIX0RJUkVDVBACEh0KGUlOVEVSTkVUX1BBVEhfTk9fSU5URVJORVQQAypRCgRUaWVyEhQKEFRJRVJfVU5TUEVDSUZJRUQQABISCg5USUVSX1dJUkVHVUFSRBABEhAKDFRJRVJfT1BFTlZQThACEg0KCVRJRVJfRE9XThADMu0ICg5OZXR3b3JrU2VydmljZRJfCgxHZXRWcG5UdW5uZWwSIi5kZGFzaC5uZXR3b3JrLkdldFZwblR1bm5lbFJlcXVlc3QaIy5kZGFzaC5uZXR3b3JrLkdldFZwblR1bm5lbFJlc3BvbnNlIgaKtRgCCAISWgoLTGlzdERldmljZXMSIS5kZGFzaC5uZXR3b3JrLkxpc3REZXZpY2VzUmVxdWVzdBoiLmRkYXNoLm5ldHdvcmsuTGlzdERldmljZXNSZXNwb25zZSIEirUYABJiCg1HZXRUaHJvdWdocHV0EiMuZGRhc2gubmV0d29yay5HZXRUaHJvdWdocHV0UmVxdWVzdBokLmRkYXNoLm5ldHdvcmsuR2V0VGhyb3VnaHB1dFJlc3BvbnNlIgaKtRgCCAESZgoPR2V0UmVtb3RlQWNjZXNzEiUuZGRhc2gubmV0d29yay5HZXRSZW1vdGVBY2Nlc3NSZXF1ZXN0GiYuZGRhc2gubmV0d29yay5HZXRSZW1vdGVBY2Nlc3NSZXNwb25zZSIEirUYABJyChNBZGRSZW1vdGVBY2Nlc3NQZWVyEikuZGRhc2gubmV0d29yay5BZGRSZW1vdGVBY2Nlc3NQZWVyUmVxdWVzdBoqLmRkYXNoLm5ldHdvcmsuQWRkUmVtb3RlQWNjZXNzUGVlclJlc3BvbnNlIgSStRgAEnQKE05leHRSZXNlcnZlZEFkZHJlc3MSKS5kZGFzaC5uZXR3b3JrLk5leHRSZXNlcnZlZEFkZHJlc3NSZXF1ZXN0GiouZGRhc2gubmV0d29yay5OZXh0UmVzZXJ2ZWRBZGRyZXNzUmVzcG9uc2UiBoq1GAIIAxJaCgtBZG9wdERldmljZRIhLmRkYXNoLm5ldHdvcmsuQWRvcHREZXZpY2VSZXF1ZXN0GiIuZGRhc2gubmV0d29yay5BZG9wdERldmljZVJlc3BvbnNlIgSStRgAEl0KDFJlbmFtZURldmljZRIiLmRkYXNoLm5ldHdvcmsuUmVuYW1lRGV2aWNlUmVxdWVzdBojLmRkYXNoLm5ldHdvcmsuUmVuYW1lRGV2aWNlUmVzcG9uc2UiBJK1GAASZgoPU2V0SW50ZXJuZXRQYXRoEiUuZGRhc2gubmV0d29yay5TZXRJbnRlcm5ldFBhdGhSZXF1ZXN0GiYuZGRhc2gubmV0d29yay5TZXRJbnRlcm5ldFBhdGhSZXNwb25zZSIEkrUYABJjCg5HZXROZXR3b3JrSW5mbxIkLmRkYXNoLm5ldHdvcmsuR2V0TmV0d29ya0luZm9SZXF1ZXN0GiUuZGRhc2gubmV0d29yay5HZXROZXR3b3JrSW5mb1Jlc3BvbnNlIgSKtRgAEmAKDVNldEFkQmxvY2tpbmcSIy5kZGFzaC5uZXR3b3JrLlNldEFkQmxvY2tpbmdSZXF1ZXN0GiQuZGRhc2gubmV0d29yay5TZXRBZEJsb2NraW5nUmVzcG9uc2UiBJK1GABCQ1pBZ2l0aHViLmNvbS9pdHNLb250cmEvZGRhc2gvY29tcG9uZW50cy9uZXR3b3JrL25ldHdvcmtwYjtuZXR3b3JrcGJiBnByb3RvMw", [file_ddash_config_config, file_ddash_options, file_google_protobuf_timestamp]);
+  fileDesc("ChVuZXR3b3JrL25ldHdvcmsucHJvdG8SDWRkYXNoLm5ldHdvcmsioAkKDU5ldHdvcmtDb25maWcSiwEKDGJ5cGFzc19hbGlhcxgBIAEoCUJ1mrUYcRoMQnlwYXNzIGFsaWFzIkZUaGUgZmlyZXdhbGwgYWxpYXMgd2hvc2UgbWVtYmVycyBza2lwIHRoZSBWUE4gVHVubmVsIChEaXJlY3QgRGV2aWNlcykuMAFSF3Bmc2Vuc2UtYXBpLkxpc3RBbGlhc2VzEqIBCg5yZXNlcnZlZF9yYW5nZRgCIAEoCUKJAZq1GIQBGg5SZXNlcnZlZCByYW5nZSJVV2hlcmUgQWRvcHQgcGlja3MgYSBOZXcgRGV2aWNlJ3MgcmVzZXJ2ZWQgYWRkcmVzcy4gSXQgbXVzdCBsaWUgb3V0c2lkZSB0aGUgREhDUCBwb29sLioXMTk4LjE4LjEuMjAtMTk4LjE4LjEuNDkwATgFEtIBCgtibG9ja19hbGlhcxgDIAEoCUK8AZq1GLcBGhFObyBJbnRlcm5ldCBhbGlhcyKIAVRoZSBmaXJld2FsbCBhbGlhcyB3aG9zZSBtZW1iZXJzIG1heSBub3QgcmVhY2ggdGhlIGludGVybmV0IChObyBJbnRlcm5ldCBEZXZpY2VzKS4gQ3JlYXRlIHRoZSBhbGlhcyBhbmQgaXRzIGJsb2NrIHJ1bGUgaW4gcGZTZW5zZSBmaXJzdC5SF3Bmc2Vuc2UtYXBpLkxpc3RBbGlhc2VzEuYBChZyZW1vdGVfYWNjZXNzX2VuZHBvaW50GAQgASgJQsUBmrUYwAEaFlJlbW90ZSBBY2Nlc3MgZW5kcG9pbnQijgFUaGUgcHVibGljIGhvc3RuYW1lIChvciBhZGRyZXNzKSBhIG5ldyBSZW1vdGUgQWNjZXNzIGRldmljZSBkaWFscywgd2l0aCA6cG9ydCB3aGVuIGl0IGlzbid0IHRoZSB0dW5uZWwncyBsaXN0ZW4gcG9ydC4gTmVlZGVkIGZvciBBZGQgYSBkZXZpY2UuKhV2cG4uZXhhbXBsZS5vcmc6NTE4MjASoQEKEXJlbW90ZV9hY2Nlc3NfZG5zGAUgAygJQoUBmrUYgAEaEVJlbW90ZSBBY2Nlc3MgRE5TImlUaGUgRE5TIHNlcnZlcnMgYSBuZXcgUmVtb3RlIEFjY2VzcyBkZXZpY2UgdXNlcywgZS5nLiBBZEd1YXJkJ3MgYWRkcmVzcy4gRW1wdHk6IHRoZSBkZXZpY2Uga2VlcHMgaXRzIG93bi44AxL5AQoUcmVtb3RlX2FjY2Vzc19yb3V0ZXMYBiADKAlC2gGatRjVARoUUmVtb3RlIEFjY2VzcyByb3V0ZXMiugFXaGF0IGEgbmV3IFJlbW90ZSBBY2Nlc3MgZGV2aWNlIHNlbmRzIHRocm91Z2ggdGhlIHR1bm5lbCAoQWxsb3dlZElQcykuIEVtcHR5OiB0aGUgZmlyZXdhbGwncyBpbnRlcm5hbCBzdWJuZXRzICh0aG9zZSB3aXRob3V0IGEgZ2F0ZXdheSksIHNvIG9ubHkgaG9tZSB0cmFmZmljOyAwLjAuMC4wLzAgc2VuZHMgZXZlcnl0aGluZy44BCJQChZTZXRJbnRlcm5ldFBhdGhSZXF1ZXN0EgsKA21hYxgBIAEoCRIpCgRwYXRoGAIgASgOMhsuZGRhc2gubmV0d29yay5JbnRlcm5ldFBhdGgiQAoXU2V0SW50ZXJuZXRQYXRoUmVzcG9uc2USJQoGZGV2aWNlGAEgASgLMhUuZGRhc2gubmV0d29yay5EZXZpY2UiKgoVR2V0TmV0d29ya0luZm9SZXF1ZXN0EhEKCWFkZHJlc3NlcxgBIAMoCSJaChZHZXROZXR3b3JrSW5mb1Jlc3BvbnNlEikKBWluZm9zGAEgAygLMhouZGRhc2gubmV0d29yay5OZXR3b3JrSW5mbxIVCg1hZGd1YXJkX2Vycm9yGAIgASgJIo4BCgtOZXR3b3JrSW5mbxIPCgdhZGRyZXNzGAEgASgJEjIKDWludGVybmV0X3BhdGgYAiABKA4yGy5kZGFzaC5uZXR3b3JrLkludGVybmV0UGF0aBITCgthZHNfYWxsb3dlZBgDIAEoCBIlCgZkZXZpY2UYBCABKAsyFS5kZGFzaC5uZXR3b3JrLkRldmljZSI0ChRTZXRBZEJsb2NraW5nUmVxdWVzdBILCgNtYWMYASABKAkSDwoHZW5hYmxlZBgCIAEoCCI+ChVTZXRBZEJsb2NraW5nUmVzcG9uc2USJQoGZGV2aWNlGAEgASgLMhUuZGRhc2gubmV0d29yay5EZXZpY2UiHAoaTmV4dFJlc2VydmVkQWRkcmVzc1JlcXVlc3QiQQobTmV4dFJlc2VydmVkQWRkcmVzc1Jlc3BvbnNlEgoKAmlwGAEgASgJEhYKDnJlc2VydmVkX3JhbmdlGAIgASgJIjsKEkFkb3B0RGV2aWNlUmVxdWVzdBILCgNtYWMYASABKAkSDAoEbmFtZRgCIAEoCRIKCgJpcBgDIAEoCSI8ChNBZG9wdERldmljZVJlc3BvbnNlEiUKBmRldmljZRgBIAEoCzIVLmRkYXNoLm5ldHdvcmsuRGV2aWNlIjAKE1JlbmFtZURldmljZVJlcXVlc3QSCwoDbWFjGAEgASgJEgwKBG5hbWUYAiABKAkiPQoUUmVuYW1lRGV2aWNlUmVzcG9uc2USJQoGZGV2aWNlGAEgASgLMhUuZGRhc2gubmV0d29yay5EZXZpY2UiIgoTUmVtb3ZlRGV2aWNlUmVxdWVzdBILCgNtYWMYASABKAkiFgoUUmVtb3ZlRGV2aWNlUmVzcG9uc2UiFAoSTGlzdERldmljZXNSZXF1ZXN0In8KE0xpc3REZXZpY2VzUmVzcG9uc2USJgoHZGV2aWNlcxgBIAMoCzIVLmRkYXNoLm5ldHdvcmsuRGV2aWNlEhQKDGJ5cGFzc19hbGlhcxgCIAEoCRIVCg1hZGd1YXJkX2Vycm9yGAMgASgJEhMKC2Jsb2NrX2FsaWFzGAQgASgJIrQCCgZEZXZpY2USCwoDbWFjGAEgASgJEgwKBG5hbWUYAiABKAkSCgoCaXAYAyABKAkSDgoGb25saW5lGAQgASgIEg8KB2Fkb3B0ZWQYBSABKAgSMgoNaW50ZXJuZXRfcGF0aBgLIAEoDjIbLmRkYXNoLm5ldHdvcmsuSW50ZXJuZXRQYXRoEikKBWxlYXNlGAcgASgLMhouZGRhc2gubmV0d29yay5EZXZpY2VMZWFzZRIvCgtyZXNlcnZhdGlvbhgIIAEoCzIaLmRkYXNoLm5ldHdvcmsuUmVzZXJ2YXRpb24SKwoHYWxpYXNlcxgJIAMoCzIaLmRkYXNoLm5ldHdvcmsuRGV2aWNlQWxpYXMSFwoPYWRfYmxvY2tpbmdfb2ZmGAogASgISgQIBhAHUgZkaXJlY3QigwEKC0RldmljZUxlYXNlEgoKAmlwGAEgASgJEhAKCGhvc3RuYW1lGAIgASgJEhEKCWludGVyZmFjZRgDIAEoCRIOCgZzdGFydHMYBCABKAkSDAoEZW5kcxgFIAEoCRIOCgZzdGF0dXMYBiABKAkSFQoNb25saW5lX3N0YXR1cxgHIAEoCSJTCgtSZXNlcnZhdGlvbhIRCglpbnRlcmZhY2UYASABKAkSCgoCaXAYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkiMAoLRGV2aWNlQWxpYXMSDAoEbmFtZRgBIAEoCRITCgtkZXNjcmlwdGlvbhgCIAEoCSJBChRHZXRUaHJvdWdocHV0UmVxdWVzdBIpCgVzaW5jZRgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiWAoVR2V0VGhyb3VnaHB1dFJlc3BvbnNlEjAKB3NhbXBsZXMYASADKAsyHy5kZGFzaC5uZXR3b3JrLlRocm91Z2hwdXRTYW1wbGUSDQoFZXJyb3IYAiABKAkiwAEKEFRocm91Z2hwdXRTYW1wbGUSJgoCYXQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KF3dhbl9pbl9ieXRlc19wZXJfc2Vjb25kGAIgASgBEiAKGHdhbl9vdXRfYnl0ZXNfcGVyX3NlY29uZBgDIAEoARIfChdsYW5faW5fYnl0ZXNfcGVyX3NlY29uZBgEIAEoARIgChhsYW5fb3V0X2J5dGVzX3Blcl9zZWNvbmQYBSABKAEiKgoaQWRkUmVtb3RlQWNjZXNzUGVlclJlcXVlc3QSDAoEbmFtZRgBIAEoCSJ1ChtBZGRSZW1vdGVBY2Nlc3NQZWVyUmVzcG9uc2USLQoEcGVlchgBIAEoCzIfLmRkYXNoLm5ldHdvcmsuUmVtb3RlQWNjZXNzUGVlchIWCgZjb25maWcYAiABKAlCBpq1GAIQARIPCgd3YXJuaW5nGAMgASgJIhgKFkdldFJlbW90ZUFjY2Vzc1JlcXVlc3QilAEKF0dldFJlbW90ZUFjY2Vzc1Jlc3BvbnNlEg4KBnR1bm5lbBgBIAEoCRIRCglpbnRlcmZhY2UYAiABKAkSLgoFcGVlcnMYAyADKAsyHy5kZGFzaC5uZXR3b3JrLlJlbW90ZUFjY2Vzc1BlZXISDQoFZXJyb3IYBCABKAkSFwoPYWRkX3VuYXZhaWxhYmxlGAUgASgJItoBChBSZW1vdGVBY2Nlc3NQZWVyEgwKBG5hbWUYASABKAkSEgoKcHVibGljX2tleRgCIAEoCRIRCglhZGRyZXNzZXMYAyADKAkSEAoIZW5kcG9pbnQYBCABKAkSNAoQbGF0ZXN0X2hhbmRzaGFrZRgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIcnhfYnl0ZXMYBiABKAQSEAoIdHhfYnl0ZXMYByABKAQSJQoHcmVhY2hlcxgIIAMoCzIULmRkYXNoLm5ldHdvcmsuUmVhY2giWgoFUmVhY2gSEwoLZGVzdGluYXRpb24YASABKAkSDQoFbGFiZWwYAiABKAkSEAoIcHJvdG9jb2wYAyABKAkSDQoFcG9ydHMYBCABKAkSDAoEcnVsZRgFIAEoCSIVChNHZXRWcG5UdW5uZWxSZXF1ZXN0IocBChRHZXRWcG5UdW5uZWxSZXNwb25zZRIhCgR0aWVyGAEgASgOMhMuZGRhc2gubmV0d29yay5UaWVyEg0KBWdyb3VwGAIgASgJEi4KCGdhdGV3YXlzGAMgAygLMhwuZGRhc2gubmV0d29yay5UdW5uZWxHYXRld2F5Eg0KBWVycm9yGAQgASgJIqoBCg1UdW5uZWxHYXRld2F5EgwKBG5hbWUYASABKAkSDAoEdGllchgCIAEoBRIKCgJ1cBgDIAEoCBIOCgZzdGF0dXMYBCABKAkSEQoJc3Vic3RhdHVzGAUgASgJEhUKCGRlbGF5X21zGAYgASgBSACIAQESGQoMbG9zc19wZXJjZW50GAcgASgBSAGIAQFCCwoJX2RlbGF5X21zQg8KDV9sb3NzX3BlcmNlbnQqgwEKDEludGVybmV0UGF0aBIdChlJTlRFUk5FVF9QQVRIX1VOU1BFQ0lGSUVEEAASGwoXSU5URVJORVRfUEFUSF9UVU5ORUxMRUQQARIYChRJTlRFUk5FVF9QQVRIX0RJUkVDVBACEh0KGUlOVEVSTkVUX1BBVEhfTk9fSU5URVJORVQQAypRCgRUaWVyEhQKEFRJRVJfVU5TUEVDSUZJRUQQABISCg5USUVSX1dJUkVHVUFSRBABEhAKDFRJRVJfT1BFTlZQThACEg0KCVRJRVJfRE9XThADMs4JCg5OZXR3b3JrU2VydmljZRJfCgxHZXRWcG5UdW5uZWwSIi5kZGFzaC5uZXR3b3JrLkdldFZwblR1bm5lbFJlcXVlc3QaIy5kZGFzaC5uZXR3b3JrLkdldFZwblR1bm5lbFJlc3BvbnNlIgaKtRgCCAISWgoLTGlzdERldmljZXMSIS5kZGFzaC5uZXR3b3JrLkxpc3REZXZpY2VzUmVxdWVzdBoiLmRkYXNoLm5ldHdvcmsuTGlzdERldmljZXNSZXNwb25zZSIEirUYABJiCg1HZXRUaHJvdWdocHV0EiMuZGRhc2gubmV0d29yay5HZXRUaHJvdWdocHV0UmVxdWVzdBokLmRkYXNoLm5ldHdvcmsuR2V0VGhyb3VnaHB1dFJlc3BvbnNlIgaKtRgCCAESZgoPR2V0UmVtb3RlQWNjZXNzEiUuZGRhc2gubmV0d29yay5HZXRSZW1vdGVBY2Nlc3NSZXF1ZXN0GiYuZGRhc2gubmV0d29yay5HZXRSZW1vdGVBY2Nlc3NSZXNwb25zZSIEirUYABJyChNBZGRSZW1vdGVBY2Nlc3NQZWVyEikuZGRhc2gubmV0d29yay5BZGRSZW1vdGVBY2Nlc3NQZWVyUmVxdWVzdBoqLmRkYXNoLm5ldHdvcmsuQWRkUmVtb3RlQWNjZXNzUGVlclJlc3BvbnNlIgSStRgAEnQKE05leHRSZXNlcnZlZEFkZHJlc3MSKS5kZGFzaC5uZXR3b3JrLk5leHRSZXNlcnZlZEFkZHJlc3NSZXF1ZXN0GiouZGRhc2gubmV0d29yay5OZXh0UmVzZXJ2ZWRBZGRyZXNzUmVzcG9uc2UiBoq1GAIIAxJaCgtBZG9wdERldmljZRIhLmRkYXNoLm5ldHdvcmsuQWRvcHREZXZpY2VSZXF1ZXN0GiIuZGRhc2gubmV0d29yay5BZG9wdERldmljZVJlc3BvbnNlIgSStRgAEl0KDFJlbmFtZURldmljZRIiLmRkYXNoLm5ldHdvcmsuUmVuYW1lRGV2aWNlUmVxdWVzdBojLmRkYXNoLm5ldHdvcmsuUmVuYW1lRGV2aWNlUmVzcG9uc2UiBJK1GAASXwoMUmVtb3ZlRGV2aWNlEiIuZGRhc2gubmV0d29yay5SZW1vdmVEZXZpY2VSZXF1ZXN0GiMuZGRhc2gubmV0d29yay5SZW1vdmVEZXZpY2VSZXNwb25zZSIGkrUYAggBEmYKD1NldEludGVybmV0UGF0aBIlLmRkYXNoLm5ldHdvcmsuU2V0SW50ZXJuZXRQYXRoUmVxdWVzdBomLmRkYXNoLm5ldHdvcmsuU2V0SW50ZXJuZXRQYXRoUmVzcG9uc2UiBJK1GAASYwoOR2V0TmV0d29ya0luZm8SJC5kZGFzaC5uZXR3b3JrLkdldE5ldHdvcmtJbmZvUmVxdWVzdBolLmRkYXNoLm5ldHdvcmsuR2V0TmV0d29ya0luZm9SZXNwb25zZSIEirUYABJgCg1TZXRBZEJsb2NraW5nEiMuZGRhc2gubmV0d29yay5TZXRBZEJsb2NraW5nUmVxdWVzdBokLmRkYXNoLm5ldHdvcmsuU2V0QWRCbG9ja2luZ1Jlc3BvbnNlIgSStRgAQkNaQWdpdGh1Yi5jb20vaXRzS29udHJhL2RkYXNoL2NvbXBvbmVudHMvbmV0d29yay9uZXR3b3JrcGI7bmV0d29ya3BiYgZwcm90bzM", [file_ddash_config_config, file_ddash_options, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message ddash.network.NetworkConfig
@@ -390,6 +390,38 @@ export const RenameDeviceResponseSchema: GenMessage<RenameDeviceResponse> = /*@_
   messageDesc(file_network_network, 13);
 
 /**
+ * @generated from message ddash.network.RemoveDeviceRequest
+ */
+export type RemoveDeviceRequest = Message<"ddash.network.RemoveDeviceRequest"> & {
+  /**
+   * The Adopted Device's MAC.
+   *
+   * @generated from field: string mac = 1;
+   */
+  mac: string;
+};
+
+/**
+ * Describes the message ddash.network.RemoveDeviceRequest.
+ * Use `create(RemoveDeviceRequestSchema)` to create a new message.
+ */
+export const RemoveDeviceRequestSchema: GenMessage<RemoveDeviceRequest> = /*@__PURE__*/
+  messageDesc(file_network_network, 14);
+
+/**
+ * @generated from message ddash.network.RemoveDeviceResponse
+ */
+export type RemoveDeviceResponse = Message<"ddash.network.RemoveDeviceResponse"> & {
+};
+
+/**
+ * Describes the message ddash.network.RemoveDeviceResponse.
+ * Use `create(RemoveDeviceResponseSchema)` to create a new message.
+ */
+export const RemoveDeviceResponseSchema: GenMessage<RemoveDeviceResponse> = /*@__PURE__*/
+  messageDesc(file_network_network, 15);
+
+/**
  * @generated from message ddash.network.ListDevicesRequest
  */
 export type ListDevicesRequest = Message<"ddash.network.ListDevicesRequest"> & {
@@ -400,7 +432,7 @@ export type ListDevicesRequest = Message<"ddash.network.ListDevicesRequest"> & {
  * Use `create(ListDevicesRequestSchema)` to create a new message.
  */
 export const ListDevicesRequestSchema: GenMessage<ListDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_network_network, 14);
+  messageDesc(file_network_network, 16);
 
 /**
  * @generated from message ddash.network.ListDevicesResponse
@@ -442,7 +474,7 @@ export type ListDevicesResponse = Message<"ddash.network.ListDevicesResponse"> &
  * Use `create(ListDevicesResponseSchema)` to create a new message.
  */
 export const ListDevicesResponseSchema: GenMessage<ListDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_network_network, 15);
+  messageDesc(file_network_network, 17);
 
 /**
  * A piece of hardware the firewall hands addresses to, keyed by MAC.
@@ -532,7 +564,7 @@ export type Device = Message<"ddash.network.Device"> & {
  * Use `create(DeviceSchema)` to create a new message.
  */
 export const DeviceSchema: GenMessage<Device> = /*@__PURE__*/
-  messageDesc(file_network_network, 16);
+  messageDesc(file_network_network, 18);
 
 /**
  * @generated from message ddash.network.DeviceLease
@@ -587,7 +619,7 @@ export type DeviceLease = Message<"ddash.network.DeviceLease"> & {
  * Use `create(DeviceLeaseSchema)` to create a new message.
  */
 export const DeviceLeaseSchema: GenMessage<DeviceLease> = /*@__PURE__*/
-  messageDesc(file_network_network, 17);
+  messageDesc(file_network_network, 19);
 
 /**
  * A Device's static mapping.
@@ -621,7 +653,7 @@ export type Reservation = Message<"ddash.network.Reservation"> & {
  * Use `create(ReservationSchema)` to create a new message.
  */
 export const ReservationSchema: GenMessage<Reservation> = /*@__PURE__*/
-  messageDesc(file_network_network, 18);
+  messageDesc(file_network_network, 20);
 
 /**
  * @generated from message ddash.network.DeviceAlias
@@ -643,7 +675,7 @@ export type DeviceAlias = Message<"ddash.network.DeviceAlias"> & {
  * Use `create(DeviceAliasSchema)` to create a new message.
  */
 export const DeviceAliasSchema: GenMessage<DeviceAlias> = /*@__PURE__*/
-  messageDesc(file_network_network, 19);
+  messageDesc(file_network_network, 21);
 
 /**
  * @generated from message ddash.network.GetThroughputRequest
@@ -662,7 +694,7 @@ export type GetThroughputRequest = Message<"ddash.network.GetThroughputRequest">
  * Use `create(GetThroughputRequestSchema)` to create a new message.
  */
 export const GetThroughputRequestSchema: GenMessage<GetThroughputRequest> = /*@__PURE__*/
-  messageDesc(file_network_network, 20);
+  messageDesc(file_network_network, 22);
 
 /**
  * @generated from message ddash.network.GetThroughputResponse
@@ -688,7 +720,7 @@ export type GetThroughputResponse = Message<"ddash.network.GetThroughputResponse
  * Use `create(GetThroughputResponseSchema)` to create a new message.
  */
 export const GetThroughputResponseSchema: GenMessage<GetThroughputResponse> = /*@__PURE__*/
-  messageDesc(file_network_network, 21);
+  messageDesc(file_network_network, 23);
 
 /**
  * One sample: the average rates in bytes per second since the sample
@@ -729,7 +761,7 @@ export type ThroughputSample = Message<"ddash.network.ThroughputSample"> & {
  * Use `create(ThroughputSampleSchema)` to create a new message.
  */
 export const ThroughputSampleSchema: GenMessage<ThroughputSample> = /*@__PURE__*/
-  messageDesc(file_network_network, 22);
+  messageDesc(file_network_network, 24);
 
 /**
  * @generated from message ddash.network.AddRemoteAccessPeerRequest
@@ -749,7 +781,7 @@ export type AddRemoteAccessPeerRequest = Message<"ddash.network.AddRemoteAccessP
  * Use `create(AddRemoteAccessPeerRequestSchema)` to create a new message.
  */
 export const AddRemoteAccessPeerRequestSchema: GenMessage<AddRemoteAccessPeerRequest> = /*@__PURE__*/
-  messageDesc(file_network_network, 23);
+  messageDesc(file_network_network, 25);
 
 /**
  * @generated from message ddash.network.AddRemoteAccessPeerResponse
@@ -785,7 +817,7 @@ export type AddRemoteAccessPeerResponse = Message<"ddash.network.AddRemoteAccess
  * Use `create(AddRemoteAccessPeerResponseSchema)` to create a new message.
  */
 export const AddRemoteAccessPeerResponseSchema: GenMessage<AddRemoteAccessPeerResponse> = /*@__PURE__*/
-  messageDesc(file_network_network, 24);
+  messageDesc(file_network_network, 26);
 
 /**
  * @generated from message ddash.network.GetRemoteAccessRequest
@@ -798,7 +830,7 @@ export type GetRemoteAccessRequest = Message<"ddash.network.GetRemoteAccessReque
  * Use `create(GetRemoteAccessRequestSchema)` to create a new message.
  */
 export const GetRemoteAccessRequestSchema: GenMessage<GetRemoteAccessRequest> = /*@__PURE__*/
-  messageDesc(file_network_network, 25);
+  messageDesc(file_network_network, 27);
 
 /**
  * @generated from message ddash.network.GetRemoteAccessResponse
@@ -845,7 +877,7 @@ export type GetRemoteAccessResponse = Message<"ddash.network.GetRemoteAccessResp
  * Use `create(GetRemoteAccessResponseSchema)` to create a new message.
  */
 export const GetRemoteAccessResponseSchema: GenMessage<GetRemoteAccessResponse> = /*@__PURE__*/
-  messageDesc(file_network_network, 26);
+  messageDesc(file_network_network, 28);
 
 /**
  * @generated from message ddash.network.RemoteAccessPeer
@@ -909,7 +941,7 @@ export type RemoteAccessPeer = Message<"ddash.network.RemoteAccessPeer"> & {
  * Use `create(RemoteAccessPeerSchema)` to create a new message.
  */
 export const RemoteAccessPeerSchema: GenMessage<RemoteAccessPeer> = /*@__PURE__*/
-  messageDesc(file_network_network, 27);
+  messageDesc(file_network_network, 29);
 
 /**
  * A destination a pass rule lets a peer reach.
@@ -961,7 +993,7 @@ export type Reach = Message<"ddash.network.Reach"> & {
  * Use `create(ReachSchema)` to create a new message.
  */
 export const ReachSchema: GenMessage<Reach> = /*@__PURE__*/
-  messageDesc(file_network_network, 28);
+  messageDesc(file_network_network, 30);
 
 /**
  * @generated from message ddash.network.GetVpnTunnelRequest
@@ -974,7 +1006,7 @@ export type GetVpnTunnelRequest = Message<"ddash.network.GetVpnTunnelRequest"> &
  * Use `create(GetVpnTunnelRequestSchema)` to create a new message.
  */
 export const GetVpnTunnelRequestSchema: GenMessage<GetVpnTunnelRequest> = /*@__PURE__*/
-  messageDesc(file_network_network, 29);
+  messageDesc(file_network_network, 31);
 
 /**
  * @generated from message ddash.network.GetVpnTunnelResponse
@@ -1015,7 +1047,7 @@ export type GetVpnTunnelResponse = Message<"ddash.network.GetVpnTunnelResponse">
  * Use `create(GetVpnTunnelResponseSchema)` to create a new message.
  */
 export const GetVpnTunnelResponseSchema: GenMessage<GetVpnTunnelResponse> = /*@__PURE__*/
-  messageDesc(file_network_network, 30);
+  messageDesc(file_network_network, 32);
 
 /**
  * @generated from message ddash.network.TunnelGateway
@@ -1074,7 +1106,7 @@ export type TunnelGateway = Message<"ddash.network.TunnelGateway"> & {
  * Use `create(TunnelGatewaySchema)` to create a new message.
  */
 export const TunnelGatewaySchema: GenMessage<TunnelGateway> = /*@__PURE__*/
-  messageDesc(file_network_network, 31);
+  messageDesc(file_network_network, 33);
 
 /**
  * A Device's internet path: exactly one of the three.
@@ -1254,8 +1286,8 @@ export const NetworkService: GenService<{
   },
   /**
    * RenameDevice renames an Adopted Device: its static mapping's
-   * description. Its address and reservation stay as they are; changing or
-   * removing them is done in pfSense.
+   * description. Its address and reservation stay as they are; changing the
+   * address is done in pfSense.
    *
    * @generated from rpc ddash.network.NetworkService.RenameDevice
    */
@@ -1263,6 +1295,21 @@ export const NetworkService: GenService<{
     methodKind: "unary";
     input: typeof RenameDeviceRequestSchema;
     output: typeof RenameDeviceResponseSchema;
+  },
+  /**
+   * RemoveDevice undoes Adopt: it deletes the Device's static mapping,
+   * then takes its address out of the bypass and block aliases and turns
+   * its ad-blocking back on, so the address's next holder inherits none of
+   * it. A Device still on the network is a New Device again once it holds
+   * a lease. When the mapping can't be deleted nothing else changes; when
+   * what follows fails, the error says what is left on the address.
+   *
+   * @generated from rpc ddash.network.NetworkService.RemoveDevice
+   */
+  removeDevice: {
+    methodKind: "unary";
+    input: typeof RemoveDeviceRequestSchema;
+    output: typeof RemoveDeviceResponseSchema;
   },
   /**
    * SetInternetPath moves a Device's own address out of the alias of its

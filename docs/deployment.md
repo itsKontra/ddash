@@ -112,8 +112,10 @@ Do these by hand, in order, before first use.
         `api-v2-status-wireguard-tunnels-get`, `api-v2-firewall-rules-get`,
         `api-v2-services-dns-resolver-host-overrides-get`,
         `api-v2-vpn-wireguard-peers-get`;
-      - Adopt and rename: `api-v2-services-dhcp-server-static-mapping-post`,
-        `api-v2-services-dhcp-server-static-mapping-patch`;
+      - Adopt, rename and remove:
+        `api-v2-services-dhcp-server-static-mapping-post`,
+        `api-v2-services-dhcp-server-static-mapping-patch`,
+        `api-v2-services-dhcp-server-static-mapping-delete`;
       - the internet path (Tunnelled, Direct, No Internet):
         `api-v2-firewall-alias-patch`, `api-v2-firewall-apply-post` (a
         move writes both aliases, then applies once);
@@ -128,7 +130,6 @@ Do these by hand, in order, before first use.
         WireGuard, which reloads the Remote Access tunnel):
         `api-v2-vpn-wireguard-peer-post`, `api-v2-vpn-wireguard-apply-post`;
       - `make smoke-writes` only (its cleanup and pending checks):
-        `api-v2-services-dhcp-server-static-mapping-delete`,
         `api-v2-services-dhcp-server-apply-get`,
         `api-v2-services-dhcp-server-apply-post`,
         `api-v2-firewall-apply-get`,

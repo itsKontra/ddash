@@ -31,6 +31,7 @@ const (
 	NetworkService_NextReservedAddress_FullMethodName = "/ddash.network.NetworkService/NextReservedAddress"
 	NetworkService_AdoptDevice_FullMethodName         = "/ddash.network.NetworkService/AdoptDevice"
 	NetworkService_RenameDevice_FullMethodName        = "/ddash.network.NetworkService/RenameDevice"
+	NetworkService_RemoveDevice_FullMethodName        = "/ddash.network.NetworkService/RemoveDevice"
 	NetworkService_SetInternetPath_FullMethodName     = "/ddash.network.NetworkService/SetInternetPath"
 	NetworkService_GetNetworkInfo_FullMethodName      = "/ddash.network.NetworkService/GetNetworkInfo"
 	NetworkService_SetAdBlocking_FullMethodName       = "/ddash.network.NetworkService/SetAdBlocking"
@@ -75,9 +76,16 @@ type NetworkServiceClient interface {
 	// address. The Device moves to it when its lease renews.
 	AdoptDevice(ctx context.Context, in *AdoptDeviceRequest, opts ...grpc.CallOption) (*AdoptDeviceResponse, error)
 	// RenameDevice renames an Adopted Device: its static mapping's
-	// description. Its address and reservation stay as they are; changing or
-	// removing them is done in pfSense.
+	// description. Its address and reservation stay as they are; changing the
+	// address is done in pfSense.
 	RenameDevice(ctx context.Context, in *RenameDeviceRequest, opts ...grpc.CallOption) (*RenameDeviceResponse, error)
+	// RemoveDevice undoes Adopt: it deletes the Device's static mapping,
+	// then takes its address out of the bypass and block aliases and turns
+	// its ad-blocking back on, so the address's next holder inherits none of
+	// it. A Device still on the network is a New Device again once it holds
+	// a lease. When the mapping can't be deleted nothing else changes; when
+	// what follows fails, the error says what is left on the address.
+	RemoveDevice(ctx context.Context, in *RemoveDeviceRequest, opts ...grpc.CallOption) (*RemoveDeviceResponse, error)
 	// SetInternetPath moves a Device's own address out of the alias of its
 	// path and into the alias of the new one (none for Tunnelled), with one
 	// apply. A New Device is Adopted first, under its name (else its MAC) at
@@ -187,6 +195,16 @@ func (c *networkServiceClient) RenameDevice(ctx context.Context, in *RenameDevic
 	return out, nil
 }
 
+func (c *networkServiceClient) RemoveDevice(ctx context.Context, in *RemoveDeviceRequest, opts ...grpc.CallOption) (*RemoveDeviceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveDeviceResponse)
+	err := c.cc.Invoke(ctx, NetworkService_RemoveDevice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *networkServiceClient) SetInternetPath(ctx context.Context, in *SetInternetPathRequest, opts ...grpc.CallOption) (*SetInternetPathResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetInternetPathResponse)
@@ -256,9 +274,16 @@ type NetworkServiceServer interface {
 	// address. The Device moves to it when its lease renews.
 	AdoptDevice(context.Context, *AdoptDeviceRequest) (*AdoptDeviceResponse, error)
 	// RenameDevice renames an Adopted Device: its static mapping's
-	// description. Its address and reservation stay as they are; changing or
-	// removing them is done in pfSense.
+	// description. Its address and reservation stay as they are; changing the
+	// address is done in pfSense.
 	RenameDevice(context.Context, *RenameDeviceRequest) (*RenameDeviceResponse, error)
+	// RemoveDevice undoes Adopt: it deletes the Device's static mapping,
+	// then takes its address out of the bypass and block aliases and turns
+	// its ad-blocking back on, so the address's next holder inherits none of
+	// it. A Device still on the network is a New Device again once it holds
+	// a lease. When the mapping can't be deleted nothing else changes; when
+	// what follows fails, the error says what is left on the address.
+	RemoveDevice(context.Context, *RemoveDeviceRequest) (*RemoveDeviceResponse, error)
 	// SetInternetPath moves a Device's own address out of the alias of its
 	// path and into the alias of the new one (none for Tunnelled), with one
 	// apply. A New Device is Adopted first, under its name (else its MAC) at
@@ -311,6 +336,9 @@ func (UnimplementedNetworkServiceServer) AdoptDevice(context.Context, *AdoptDevi
 }
 func (UnimplementedNetworkServiceServer) RenameDevice(context.Context, *RenameDeviceRequest) (*RenameDeviceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RenameDevice not implemented")
+}
+func (UnimplementedNetworkServiceServer) RemoveDevice(context.Context, *RemoveDeviceRequest) (*RemoveDeviceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveDevice not implemented")
 }
 func (UnimplementedNetworkServiceServer) SetInternetPath(context.Context, *SetInternetPathRequest) (*SetInternetPathResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetInternetPath not implemented")
@@ -486,6 +514,24 @@ func _NetworkService_RenameDevice_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _NetworkService_RemoveDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveDeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NetworkServiceServer).RemoveDevice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NetworkService_RemoveDevice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NetworkServiceServer).RemoveDevice(ctx, req.(*RemoveDeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _NetworkService_SetInternetPath_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetInternetPathRequest)
 	if err := dec(in); err != nil {
@@ -578,6 +624,10 @@ var NetworkService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RenameDevice",
 			Handler:    _NetworkService_RenameDevice_Handler,
+		},
+		{
+			MethodName: "RemoveDevice",
+			Handler:    _NetworkService_RemoveDevice_Handler,
 		},
 		{
 			MethodName: "SetInternetPath",

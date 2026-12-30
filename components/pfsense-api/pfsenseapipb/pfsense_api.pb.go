@@ -1225,6 +1225,96 @@ func (x *RenameStaticMappingResponse) GetMapping() *StaticMapping {
 	return nil
 }
 
+type DeleteStaticMappingRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The DHCP server's interface, e.g. "lan".
+	Interface string `protobuf:"bytes,1,opt,name=interface,proto3" json:"interface,omitempty"`
+	// The MAC whose static mapping to delete.
+	Mac           string `protobuf:"bytes,2,opt,name=mac,proto3" json:"mac,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteStaticMappingRequest) Reset() {
+	*x = DeleteStaticMappingRequest{}
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteStaticMappingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteStaticMappingRequest) ProtoMessage() {}
+
+func (x *DeleteStaticMappingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteStaticMappingRequest.ProtoReflect.Descriptor instead.
+func (*DeleteStaticMappingRequest) Descriptor() ([]byte, []int) {
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *DeleteStaticMappingRequest) GetInterface() string {
+	if x != nil {
+		return x.Interface
+	}
+	return ""
+}
+
+func (x *DeleteStaticMappingRequest) GetMac() string {
+	if x != nil {
+		return x.Mac
+	}
+	return ""
+}
+
+type DeleteStaticMappingResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteStaticMappingResponse) Reset() {
+	*x = DeleteStaticMappingResponse{}
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteStaticMappingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteStaticMappingResponse) ProtoMessage() {}
+
+func (x *DeleteStaticMappingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteStaticMappingResponse.ProtoReflect.Descriptor instead.
+func (*DeleteStaticMappingResponse) Descriptor() ([]byte, []int) {
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{21}
+}
+
 type AddAliasAddressRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The alias's name, e.g. "VPN_BYPASS".
@@ -1241,7 +1331,7 @@ type AddAliasAddressRequest struct {
 
 func (x *AddAliasAddressRequest) Reset() {
 	*x = AddAliasAddressRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[20]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1253,7 +1343,7 @@ func (x *AddAliasAddressRequest) String() string {
 func (*AddAliasAddressRequest) ProtoMessage() {}
 
 func (x *AddAliasAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[20]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1266,7 +1356,7 @@ func (x *AddAliasAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAliasAddressRequest.ProtoReflect.Descriptor instead.
 func (*AddAliasAddressRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{20}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AddAliasAddressRequest) GetAlias() string {
@@ -1300,7 +1390,7 @@ type AddAliasAddressResponse struct {
 
 func (x *AddAliasAddressResponse) Reset() {
 	*x = AddAliasAddressResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[21]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1312,7 +1402,7 @@ func (x *AddAliasAddressResponse) String() string {
 func (*AddAliasAddressResponse) ProtoMessage() {}
 
 func (x *AddAliasAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[21]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1325,7 +1415,7 @@ func (x *AddAliasAddressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAliasAddressResponse.ProtoReflect.Descriptor instead.
 func (*AddAliasAddressResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{21}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AddAliasAddressResponse) GetAlias() *Alias {
@@ -1345,7 +1435,7 @@ type RemoveAliasAddressRequest struct {
 
 func (x *RemoveAliasAddressRequest) Reset() {
 	*x = RemoveAliasAddressRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[22]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1357,7 +1447,7 @@ func (x *RemoveAliasAddressRequest) String() string {
 func (*RemoveAliasAddressRequest) ProtoMessage() {}
 
 func (x *RemoveAliasAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[22]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1370,7 +1460,7 @@ func (x *RemoveAliasAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveAliasAddressRequest.ProtoReflect.Descriptor instead.
 func (*RemoveAliasAddressRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{22}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *RemoveAliasAddressRequest) GetAlias() string {
@@ -1397,7 +1487,7 @@ type RemoveAliasAddressResponse struct {
 
 func (x *RemoveAliasAddressResponse) Reset() {
 	*x = RemoveAliasAddressResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[23]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1409,7 +1499,7 @@ func (x *RemoveAliasAddressResponse) String() string {
 func (*RemoveAliasAddressResponse) ProtoMessage() {}
 
 func (x *RemoveAliasAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[23]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1422,7 +1512,7 @@ func (x *RemoveAliasAddressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveAliasAddressResponse.ProtoReflect.Descriptor instead.
 func (*RemoveAliasAddressResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{23}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RemoveAliasAddressResponse) GetAlias() *Alias {
@@ -1449,7 +1539,7 @@ type MoveAliasAddressRequest struct {
 
 func (x *MoveAliasAddressRequest) Reset() {
 	*x = MoveAliasAddressRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[24]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1461,7 +1551,7 @@ func (x *MoveAliasAddressRequest) String() string {
 func (*MoveAliasAddressRequest) ProtoMessage() {}
 
 func (x *MoveAliasAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[24]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1474,7 +1564,7 @@ func (x *MoveAliasAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveAliasAddressRequest.ProtoReflect.Descriptor instead.
 func (*MoveAliasAddressRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{24}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MoveAliasAddressRequest) GetAddress() string {
@@ -1515,7 +1605,7 @@ type MoveAliasAddressResponse struct {
 
 func (x *MoveAliasAddressResponse) Reset() {
 	*x = MoveAliasAddressResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[25]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1527,7 +1617,7 @@ func (x *MoveAliasAddressResponse) String() string {
 func (*MoveAliasAddressResponse) ProtoMessage() {}
 
 func (x *MoveAliasAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[25]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1540,7 +1630,7 @@ func (x *MoveAliasAddressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveAliasAddressResponse.ProtoReflect.Descriptor instead.
 func (*MoveAliasAddressResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{25}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *MoveAliasAddressResponse) GetAliases() []*Alias {
@@ -1558,7 +1648,7 @@ type ListGatewaysRequest struct {
 
 func (x *ListGatewaysRequest) Reset() {
 	*x = ListGatewaysRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[26]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1660,7 @@ func (x *ListGatewaysRequest) String() string {
 func (*ListGatewaysRequest) ProtoMessage() {}
 
 func (x *ListGatewaysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[26]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1673,7 @@ func (x *ListGatewaysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewaysRequest.ProtoReflect.Descriptor instead.
 func (*ListGatewaysRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{26}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{28}
 }
 
 type ListGatewaysResponse struct {
@@ -1595,7 +1685,7 @@ type ListGatewaysResponse struct {
 
 func (x *ListGatewaysResponse) Reset() {
 	*x = ListGatewaysResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[27]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1607,7 +1697,7 @@ func (x *ListGatewaysResponse) String() string {
 func (*ListGatewaysResponse) ProtoMessage() {}
 
 func (x *ListGatewaysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[27]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1620,7 +1710,7 @@ func (x *ListGatewaysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewaysResponse.ProtoReflect.Descriptor instead.
 func (*ListGatewaysResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{27}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListGatewaysResponse) GetGateways() []*Gateway {
@@ -1654,7 +1744,7 @@ type Gateway struct {
 
 func (x *Gateway) Reset() {
 	*x = Gateway{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[28]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1666,7 +1756,7 @@ func (x *Gateway) String() string {
 func (*Gateway) ProtoMessage() {}
 
 func (x *Gateway) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[28]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1679,7 +1769,7 @@ func (x *Gateway) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Gateway.ProtoReflect.Descriptor instead.
 func (*Gateway) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{28}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *Gateway) GetName() string {
@@ -1746,7 +1836,7 @@ type ListGatewayGroupsRequest struct {
 
 func (x *ListGatewayGroupsRequest) Reset() {
 	*x = ListGatewayGroupsRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[29]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1758,7 +1848,7 @@ func (x *ListGatewayGroupsRequest) String() string {
 func (*ListGatewayGroupsRequest) ProtoMessage() {}
 
 func (x *ListGatewayGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[29]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1771,7 +1861,7 @@ func (x *ListGatewayGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewayGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListGatewayGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{29}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{31}
 }
 
 type ListGatewayGroupsResponse struct {
@@ -1783,7 +1873,7 @@ type ListGatewayGroupsResponse struct {
 
 func (x *ListGatewayGroupsResponse) Reset() {
 	*x = ListGatewayGroupsResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[30]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1795,7 +1885,7 @@ func (x *ListGatewayGroupsResponse) String() string {
 func (*ListGatewayGroupsResponse) ProtoMessage() {}
 
 func (x *ListGatewayGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[30]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1808,7 +1898,7 @@ func (x *ListGatewayGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewayGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListGatewayGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{30}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListGatewayGroupsResponse) GetGroups() []*GatewayGroup {
@@ -1834,7 +1924,7 @@ type GatewayGroup struct {
 
 func (x *GatewayGroup) Reset() {
 	*x = GatewayGroup{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[31]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1846,7 +1936,7 @@ func (x *GatewayGroup) String() string {
 func (*GatewayGroup) ProtoMessage() {}
 
 func (x *GatewayGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[31]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1859,7 +1949,7 @@ func (x *GatewayGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayGroup.ProtoReflect.Descriptor instead.
 func (*GatewayGroup) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{31}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GatewayGroup) GetName() string {
@@ -1902,7 +1992,7 @@ type GatewayGroupMember struct {
 
 func (x *GatewayGroupMember) Reset() {
 	*x = GatewayGroupMember{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[32]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1914,7 +2004,7 @@ func (x *GatewayGroupMember) String() string {
 func (*GatewayGroupMember) ProtoMessage() {}
 
 func (x *GatewayGroupMember) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[32]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1927,7 +2017,7 @@ func (x *GatewayGroupMember) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayGroupMember.ProtoReflect.Descriptor instead.
 func (*GatewayGroupMember) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{32}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GatewayGroupMember) GetGateway() string {
@@ -1952,7 +2042,7 @@ type ListLeasesRequest struct {
 
 func (x *ListLeasesRequest) Reset() {
 	*x = ListLeasesRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[33]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1964,7 +2054,7 @@ func (x *ListLeasesRequest) String() string {
 func (*ListLeasesRequest) ProtoMessage() {}
 
 func (x *ListLeasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[33]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1977,7 +2067,7 @@ func (x *ListLeasesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLeasesRequest.ProtoReflect.Descriptor instead.
 func (*ListLeasesRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{33}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{35}
 }
 
 type ListLeasesResponse struct {
@@ -1989,7 +2079,7 @@ type ListLeasesResponse struct {
 
 func (x *ListLeasesResponse) Reset() {
 	*x = ListLeasesResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[34]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2001,7 +2091,7 @@ func (x *ListLeasesResponse) String() string {
 func (*ListLeasesResponse) ProtoMessage() {}
 
 func (x *ListLeasesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[34]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2014,7 +2104,7 @@ func (x *ListLeasesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLeasesResponse.ProtoReflect.Descriptor instead.
 func (*ListLeasesResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{34}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListLeasesResponse) GetLeases() []*Lease {
@@ -2050,7 +2140,7 @@ type Lease struct {
 
 func (x *Lease) Reset() {
 	*x = Lease{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[35]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2062,7 +2152,7 @@ func (x *Lease) String() string {
 func (*Lease) ProtoMessage() {}
 
 func (x *Lease) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[35]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2075,7 +2165,7 @@ func (x *Lease) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Lease.ProtoReflect.Descriptor instead.
 func (*Lease) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{35}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *Lease) GetIp() string {
@@ -2149,7 +2239,7 @@ type ListDhcpServersRequest struct {
 
 func (x *ListDhcpServersRequest) Reset() {
 	*x = ListDhcpServersRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[36]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2161,7 +2251,7 @@ func (x *ListDhcpServersRequest) String() string {
 func (*ListDhcpServersRequest) ProtoMessage() {}
 
 func (x *ListDhcpServersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[36]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2174,7 +2264,7 @@ func (x *ListDhcpServersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDhcpServersRequest.ProtoReflect.Descriptor instead.
 func (*ListDhcpServersRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{36}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{38}
 }
 
 type ListDhcpServersResponse struct {
@@ -2186,7 +2276,7 @@ type ListDhcpServersResponse struct {
 
 func (x *ListDhcpServersResponse) Reset() {
 	*x = ListDhcpServersResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[37]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2198,7 +2288,7 @@ func (x *ListDhcpServersResponse) String() string {
 func (*ListDhcpServersResponse) ProtoMessage() {}
 
 func (x *ListDhcpServersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[37]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2211,7 +2301,7 @@ func (x *ListDhcpServersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDhcpServersResponse.ProtoReflect.Descriptor instead.
 func (*ListDhcpServersResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{37}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListDhcpServersResponse) GetServers() []*DhcpServer {
@@ -2240,7 +2330,7 @@ type DhcpServer struct {
 
 func (x *DhcpServer) Reset() {
 	*x = DhcpServer{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[38]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2252,7 +2342,7 @@ func (x *DhcpServer) String() string {
 func (*DhcpServer) ProtoMessage() {}
 
 func (x *DhcpServer) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[38]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2265,7 +2355,7 @@ func (x *DhcpServer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DhcpServer.ProtoReflect.Descriptor instead.
 func (*DhcpServer) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{38}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DhcpServer) GetInterface() string {
@@ -2314,7 +2404,7 @@ type AddressRange struct {
 
 func (x *AddressRange) Reset() {
 	*x = AddressRange{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[39]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2326,7 +2416,7 @@ func (x *AddressRange) String() string {
 func (*AddressRange) ProtoMessage() {}
 
 func (x *AddressRange) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[39]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2339,7 +2429,7 @@ func (x *AddressRange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddressRange.ProtoReflect.Descriptor instead.
 func (*AddressRange) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{39}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *AddressRange) GetFrom() string {
@@ -2372,7 +2462,7 @@ type StaticMapping struct {
 
 func (x *StaticMapping) Reset() {
 	*x = StaticMapping{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[40]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2384,7 +2474,7 @@ func (x *StaticMapping) String() string {
 func (*StaticMapping) ProtoMessage() {}
 
 func (x *StaticMapping) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[40]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2397,7 +2487,7 @@ func (x *StaticMapping) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaticMapping.ProtoReflect.Descriptor instead.
 func (*StaticMapping) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{40}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *StaticMapping) GetInterface() string {
@@ -2443,7 +2533,7 @@ type ListAliasesRequest struct {
 
 func (x *ListAliasesRequest) Reset() {
 	*x = ListAliasesRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[41]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2455,7 +2545,7 @@ func (x *ListAliasesRequest) String() string {
 func (*ListAliasesRequest) ProtoMessage() {}
 
 func (x *ListAliasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[41]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2468,7 +2558,7 @@ func (x *ListAliasesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAliasesRequest.ProtoReflect.Descriptor instead.
 func (*ListAliasesRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{41}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{43}
 }
 
 type ListAliasesResponse struct {
@@ -2483,7 +2573,7 @@ type ListAliasesResponse struct {
 
 func (x *ListAliasesResponse) Reset() {
 	*x = ListAliasesResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[42]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2495,7 +2585,7 @@ func (x *ListAliasesResponse) String() string {
 func (*ListAliasesResponse) ProtoMessage() {}
 
 func (x *ListAliasesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[42]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2508,7 +2598,7 @@ func (x *ListAliasesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAliasesResponse.ProtoReflect.Descriptor instead.
 func (*ListAliasesResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{42}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListAliasesResponse) GetAliases() []*Alias {
@@ -2543,7 +2633,7 @@ type Alias struct {
 
 func (x *Alias) Reset() {
 	*x = Alias{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[43]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2555,7 +2645,7 @@ func (x *Alias) String() string {
 func (*Alias) ProtoMessage() {}
 
 func (x *Alias) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[43]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2568,7 +2658,7 @@ func (x *Alias) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Alias.ProtoReflect.Descriptor instead.
 func (*Alias) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{43}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *Alias) GetName() string {
@@ -2614,7 +2704,7 @@ type ListInterfacesRequest struct {
 
 func (x *ListInterfacesRequest) Reset() {
 	*x = ListInterfacesRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[44]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2626,7 +2716,7 @@ func (x *ListInterfacesRequest) String() string {
 func (*ListInterfacesRequest) ProtoMessage() {}
 
 func (x *ListInterfacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[44]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2639,7 +2729,7 @@ func (x *ListInterfacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInterfacesRequest.ProtoReflect.Descriptor instead.
 func (*ListInterfacesRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{44}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{46}
 }
 
 type ListInterfacesResponse struct {
@@ -2654,7 +2744,7 @@ type ListInterfacesResponse struct {
 
 func (x *ListInterfacesResponse) Reset() {
 	*x = ListInterfacesResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[45]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2666,7 +2756,7 @@ func (x *ListInterfacesResponse) String() string {
 func (*ListInterfacesResponse) ProtoMessage() {}
 
 func (x *ListInterfacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[45]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2679,7 +2769,7 @@ func (x *ListInterfacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInterfacesResponse.ProtoReflect.Descriptor instead.
 func (*ListInterfacesResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{45}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListInterfacesResponse) GetInterfaces() []*Interface {
@@ -2724,7 +2814,7 @@ type Interface struct {
 
 func (x *Interface) Reset() {
 	*x = Interface{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[46]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2736,7 +2826,7 @@ func (x *Interface) String() string {
 func (*Interface) ProtoMessage() {}
 
 func (x *Interface) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[46]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2749,7 +2839,7 @@ func (x *Interface) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Interface.ProtoReflect.Descriptor instead.
 func (*Interface) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{46}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *Interface) GetName() string {
@@ -2837,7 +2927,7 @@ type ListWireguardTunnelsRequest struct {
 
 func (x *ListWireguardTunnelsRequest) Reset() {
 	*x = ListWireguardTunnelsRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[47]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2849,7 +2939,7 @@ func (x *ListWireguardTunnelsRequest) String() string {
 func (*ListWireguardTunnelsRequest) ProtoMessage() {}
 
 func (x *ListWireguardTunnelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[47]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2862,7 +2952,7 @@ func (x *ListWireguardTunnelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWireguardTunnelsRequest.ProtoReflect.Descriptor instead.
 func (*ListWireguardTunnelsRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{47}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{49}
 }
 
 type ListWireguardTunnelsResponse struct {
@@ -2874,7 +2964,7 @@ type ListWireguardTunnelsResponse struct {
 
 func (x *ListWireguardTunnelsResponse) Reset() {
 	*x = ListWireguardTunnelsResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[48]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2886,7 +2976,7 @@ func (x *ListWireguardTunnelsResponse) String() string {
 func (*ListWireguardTunnelsResponse) ProtoMessage() {}
 
 func (x *ListWireguardTunnelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[48]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2899,7 +2989,7 @@ func (x *ListWireguardTunnelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWireguardTunnelsResponse.ProtoReflect.Descriptor instead.
 func (*ListWireguardTunnelsResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{48}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListWireguardTunnelsResponse) GetTunnels() []*WireguardTunnel {
@@ -2930,7 +3020,7 @@ type WireguardTunnel struct {
 
 func (x *WireguardTunnel) Reset() {
 	*x = WireguardTunnel{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[49]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2942,7 +3032,7 @@ func (x *WireguardTunnel) String() string {
 func (*WireguardTunnel) ProtoMessage() {}
 
 func (x *WireguardTunnel) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[49]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2955,7 +3045,7 @@ func (x *WireguardTunnel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WireguardTunnel.ProtoReflect.Descriptor instead.
 func (*WireguardTunnel) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{49}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *WireguardTunnel) GetName() string {
@@ -3034,7 +3124,7 @@ type WireguardPeer struct {
 
 func (x *WireguardPeer) Reset() {
 	*x = WireguardPeer{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[50]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3046,7 +3136,7 @@ func (x *WireguardPeer) String() string {
 func (*WireguardPeer) ProtoMessage() {}
 
 func (x *WireguardPeer) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[50]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3059,7 +3149,7 @@ func (x *WireguardPeer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WireguardPeer.ProtoReflect.Descriptor instead.
 func (*WireguardPeer) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{50}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *WireguardPeer) GetPublicKey() string {
@@ -3121,7 +3211,7 @@ type ListFirewallRulesRequest struct {
 
 func (x *ListFirewallRulesRequest) Reset() {
 	*x = ListFirewallRulesRequest{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[51]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3133,7 +3223,7 @@ func (x *ListFirewallRulesRequest) String() string {
 func (*ListFirewallRulesRequest) ProtoMessage() {}
 
 func (x *ListFirewallRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[51]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3146,7 +3236,7 @@ func (x *ListFirewallRulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFirewallRulesRequest.ProtoReflect.Descriptor instead.
 func (*ListFirewallRulesRequest) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{51}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ListFirewallRulesRequest) GetInterface() string {
@@ -3165,7 +3255,7 @@ type ListFirewallRulesResponse struct {
 
 func (x *ListFirewallRulesResponse) Reset() {
 	*x = ListFirewallRulesResponse{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[52]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3177,7 +3267,7 @@ func (x *ListFirewallRulesResponse) String() string {
 func (*ListFirewallRulesResponse) ProtoMessage() {}
 
 func (x *ListFirewallRulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[52]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3190,7 +3280,7 @@ func (x *ListFirewallRulesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFirewallRulesResponse.ProtoReflect.Descriptor instead.
 func (*ListFirewallRulesResponse) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{52}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListFirewallRulesResponse) GetRules() []*FirewallRule {
@@ -3226,7 +3316,7 @@ type FirewallRule struct {
 
 func (x *FirewallRule) Reset() {
 	*x = FirewallRule{}
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[53]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3238,7 +3328,7 @@ func (x *FirewallRule) String() string {
 func (*FirewallRule) ProtoMessage() {}
 
 func (x *FirewallRule) ProtoReflect() protoreflect.Message {
-	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[53]
+	mi := &file_pfsense_api_pfsense_api_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3251,7 +3341,7 @@ func (x *FirewallRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FirewallRule.ProtoReflect.Descriptor instead.
 func (*FirewallRule) Descriptor() ([]byte, []int) {
-	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{53}
+	return file_pfsense_api_pfsense_api_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *FirewallRule) GetType() string {
@@ -3400,7 +3490,11 @@ const file_pfsense_api_pfsense_api_proto_rawDesc = "" +
 	"\x03mac\x18\x02 \x01(\tR\x03mac\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\"X\n" +
 	"\x1bRenameStaticMappingResponse\x129\n" +
-	"\amapping\x18\x01 \x01(\v2\x1f.ddash.pfsenseapi.StaticMappingR\amapping\"`\n" +
+	"\amapping\x18\x01 \x01(\v2\x1f.ddash.pfsenseapi.StaticMappingR\amapping\"L\n" +
+	"\x1aDeleteStaticMappingRequest\x12\x1c\n" +
+	"\tinterface\x18\x01 \x01(\tR\tinterface\x12\x10\n" +
+	"\x03mac\x18\x02 \x01(\tR\x03mac\"\x1d\n" +
+	"\x1bDeleteStaticMappingResponse\"`\n" +
 	"\x16AddAliasAddressRequest\x12\x14\n" +
 	"\x05alias\x18\x01 \x01(\tR\x05alias\x12\x18\n" +
 	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x16\n" +
@@ -3554,7 +3648,7 @@ const file_pfsense_api_pfsense_api_proto_rawDesc = "" +
 	"\x10destination_port\x18\b \x01(\tR\x0fdestinationPort\x12 \n" +
 	"\vdescription\x18\t \x01(\tR\vdescription\x12\x1a\n" +
 	"\bdisabled\x18\n" +
-	" \x01(\bR\bdisabled2\xa6\x0f\n" +
+	" \x01(\bR\bdisabled2\xa0\x10\n" +
 	"\x11PfsenseApiService\x12e\n" +
 	"\fListGateways\x12%.ddash.pfsenseapi.ListGatewaysRequest\x1a&.ddash.pfsenseapi.ListGatewaysResponse\"\x06\x8a\xb5\x18\x02\b\x02\x12t\n" +
 	"\x11ListGatewayGroups\x12*.ddash.pfsenseapi.ListGatewayGroupsRequest\x1a+.ddash.pfsenseapi.ListGatewayGroupsResponse\"\x06\x8a\xb5\x18\x02\b\x02\x12]\n" +
@@ -3566,7 +3660,8 @@ const file_pfsense_api_pfsense_api_proto_rawDesc = "" +
 	"\x14ListWireguardTunnels\x12-.ddash.pfsenseapi.ListWireguardTunnelsRequest\x1a..ddash.pfsenseapi.ListWireguardTunnelsResponse\"\x04\x8a\xb5\x18\x00\x12r\n" +
 	"\x11ListFirewallRules\x12*.ddash.pfsenseapi.ListFirewallRulesRequest\x1a+.ddash.pfsenseapi.ListFirewallRulesResponse\"\x04\x8a\xb5\x18\x00\x12x\n" +
 	"\x13CreateStaticMapping\x12,.ddash.pfsenseapi.CreateStaticMappingRequest\x1a-.ddash.pfsenseapi.CreateStaticMappingResponse\"\x04\x92\xb5\x18\x00\x12x\n" +
-	"\x13RenameStaticMapping\x12,.ddash.pfsenseapi.RenameStaticMappingRequest\x1a-.ddash.pfsenseapi.RenameStaticMappingResponse\"\x04\x92\xb5\x18\x00\x12l\n" +
+	"\x13RenameStaticMapping\x12,.ddash.pfsenseapi.RenameStaticMappingRequest\x1a-.ddash.pfsenseapi.RenameStaticMappingResponse\"\x04\x92\xb5\x18\x00\x12x\n" +
+	"\x13DeleteStaticMapping\x12,.ddash.pfsenseapi.DeleteStaticMappingRequest\x1a-.ddash.pfsenseapi.DeleteStaticMappingResponse\"\x04\x92\xb5\x18\x00\x12l\n" +
 	"\x0fAddAliasAddress\x12(.ddash.pfsenseapi.AddAliasAddressRequest\x1a).ddash.pfsenseapi.AddAliasAddressResponse\"\x04\x92\xb5\x18\x00\x12u\n" +
 	"\x12RemoveAliasAddress\x12+.ddash.pfsenseapi.RemoveAliasAddressRequest\x1a,.ddash.pfsenseapi.RemoveAliasAddressResponse\"\x04\x92\xb5\x18\x00\x12o\n" +
 	"\x10MoveAliasAddress\x12).ddash.pfsenseapi.MoveAliasAddressRequest\x1a*.ddash.pfsenseapi.MoveAliasAddressResponse\"\x04\x92\xb5\x18\x00\x12r\n" +
@@ -3587,7 +3682,7 @@ func file_pfsense_api_pfsense_api_proto_rawDescGZIP() []byte {
 	return file_pfsense_api_pfsense_api_proto_rawDescData
 }
 
-var file_pfsense_api_pfsense_api_proto_msgTypes = make([]protoimpl.MessageInfo, 54)
+var file_pfsense_api_pfsense_api_proto_msgTypes = make([]protoimpl.MessageInfo, 56)
 var file_pfsense_api_pfsense_api_proto_goTypes = []any{
 	(*PfsenseApiConfig)(nil),             // 0: ddash.pfsenseapi.PfsenseApiConfig
 	(*ListWireguardPeersRequest)(nil),    // 1: ddash.pfsenseapi.ListWireguardPeersRequest
@@ -3609,42 +3704,44 @@ var file_pfsense_api_pfsense_api_proto_goTypes = []any{
 	(*CreateStaticMappingResponse)(nil),  // 17: ddash.pfsenseapi.CreateStaticMappingResponse
 	(*RenameStaticMappingRequest)(nil),   // 18: ddash.pfsenseapi.RenameStaticMappingRequest
 	(*RenameStaticMappingResponse)(nil),  // 19: ddash.pfsenseapi.RenameStaticMappingResponse
-	(*AddAliasAddressRequest)(nil),       // 20: ddash.pfsenseapi.AddAliasAddressRequest
-	(*AddAliasAddressResponse)(nil),      // 21: ddash.pfsenseapi.AddAliasAddressResponse
-	(*RemoveAliasAddressRequest)(nil),    // 22: ddash.pfsenseapi.RemoveAliasAddressRequest
-	(*RemoveAliasAddressResponse)(nil),   // 23: ddash.pfsenseapi.RemoveAliasAddressResponse
-	(*MoveAliasAddressRequest)(nil),      // 24: ddash.pfsenseapi.MoveAliasAddressRequest
-	(*MoveAliasAddressResponse)(nil),     // 25: ddash.pfsenseapi.MoveAliasAddressResponse
-	(*ListGatewaysRequest)(nil),          // 26: ddash.pfsenseapi.ListGatewaysRequest
-	(*ListGatewaysResponse)(nil),         // 27: ddash.pfsenseapi.ListGatewaysResponse
-	(*Gateway)(nil),                      // 28: ddash.pfsenseapi.Gateway
-	(*ListGatewayGroupsRequest)(nil),     // 29: ddash.pfsenseapi.ListGatewayGroupsRequest
-	(*ListGatewayGroupsResponse)(nil),    // 30: ddash.pfsenseapi.ListGatewayGroupsResponse
-	(*GatewayGroup)(nil),                 // 31: ddash.pfsenseapi.GatewayGroup
-	(*GatewayGroupMember)(nil),           // 32: ddash.pfsenseapi.GatewayGroupMember
-	(*ListLeasesRequest)(nil),            // 33: ddash.pfsenseapi.ListLeasesRequest
-	(*ListLeasesResponse)(nil),           // 34: ddash.pfsenseapi.ListLeasesResponse
-	(*Lease)(nil),                        // 35: ddash.pfsenseapi.Lease
-	(*ListDhcpServersRequest)(nil),       // 36: ddash.pfsenseapi.ListDhcpServersRequest
-	(*ListDhcpServersResponse)(nil),      // 37: ddash.pfsenseapi.ListDhcpServersResponse
-	(*DhcpServer)(nil),                   // 38: ddash.pfsenseapi.DhcpServer
-	(*AddressRange)(nil),                 // 39: ddash.pfsenseapi.AddressRange
-	(*StaticMapping)(nil),                // 40: ddash.pfsenseapi.StaticMapping
-	(*ListAliasesRequest)(nil),           // 41: ddash.pfsenseapi.ListAliasesRequest
-	(*ListAliasesResponse)(nil),          // 42: ddash.pfsenseapi.ListAliasesResponse
-	(*Alias)(nil),                        // 43: ddash.pfsenseapi.Alias
-	(*ListInterfacesRequest)(nil),        // 44: ddash.pfsenseapi.ListInterfacesRequest
-	(*ListInterfacesResponse)(nil),       // 45: ddash.pfsenseapi.ListInterfacesResponse
-	(*Interface)(nil),                    // 46: ddash.pfsenseapi.Interface
-	(*ListWireguardTunnelsRequest)(nil),  // 47: ddash.pfsenseapi.ListWireguardTunnelsRequest
-	(*ListWireguardTunnelsResponse)(nil), // 48: ddash.pfsenseapi.ListWireguardTunnelsResponse
-	(*WireguardTunnel)(nil),              // 49: ddash.pfsenseapi.WireguardTunnel
-	(*WireguardPeer)(nil),                // 50: ddash.pfsenseapi.WireguardPeer
-	(*ListFirewallRulesRequest)(nil),     // 51: ddash.pfsenseapi.ListFirewallRulesRequest
-	(*ListFirewallRulesResponse)(nil),    // 52: ddash.pfsenseapi.ListFirewallRulesResponse
-	(*FirewallRule)(nil),                 // 53: ddash.pfsenseapi.FirewallRule
-	(*config.Choices)(nil),               // 54: ddash.config.Choices
-	(*timestamppb.Timestamp)(nil),        // 55: google.protobuf.Timestamp
+	(*DeleteStaticMappingRequest)(nil),   // 20: ddash.pfsenseapi.DeleteStaticMappingRequest
+	(*DeleteStaticMappingResponse)(nil),  // 21: ddash.pfsenseapi.DeleteStaticMappingResponse
+	(*AddAliasAddressRequest)(nil),       // 22: ddash.pfsenseapi.AddAliasAddressRequest
+	(*AddAliasAddressResponse)(nil),      // 23: ddash.pfsenseapi.AddAliasAddressResponse
+	(*RemoveAliasAddressRequest)(nil),    // 24: ddash.pfsenseapi.RemoveAliasAddressRequest
+	(*RemoveAliasAddressResponse)(nil),   // 25: ddash.pfsenseapi.RemoveAliasAddressResponse
+	(*MoveAliasAddressRequest)(nil),      // 26: ddash.pfsenseapi.MoveAliasAddressRequest
+	(*MoveAliasAddressResponse)(nil),     // 27: ddash.pfsenseapi.MoveAliasAddressResponse
+	(*ListGatewaysRequest)(nil),          // 28: ddash.pfsenseapi.ListGatewaysRequest
+	(*ListGatewaysResponse)(nil),         // 29: ddash.pfsenseapi.ListGatewaysResponse
+	(*Gateway)(nil),                      // 30: ddash.pfsenseapi.Gateway
+	(*ListGatewayGroupsRequest)(nil),     // 31: ddash.pfsenseapi.ListGatewayGroupsRequest
+	(*ListGatewayGroupsResponse)(nil),    // 32: ddash.pfsenseapi.ListGatewayGroupsResponse
+	(*GatewayGroup)(nil),                 // 33: ddash.pfsenseapi.GatewayGroup
+	(*GatewayGroupMember)(nil),           // 34: ddash.pfsenseapi.GatewayGroupMember
+	(*ListLeasesRequest)(nil),            // 35: ddash.pfsenseapi.ListLeasesRequest
+	(*ListLeasesResponse)(nil),           // 36: ddash.pfsenseapi.ListLeasesResponse
+	(*Lease)(nil),                        // 37: ddash.pfsenseapi.Lease
+	(*ListDhcpServersRequest)(nil),       // 38: ddash.pfsenseapi.ListDhcpServersRequest
+	(*ListDhcpServersResponse)(nil),      // 39: ddash.pfsenseapi.ListDhcpServersResponse
+	(*DhcpServer)(nil),                   // 40: ddash.pfsenseapi.DhcpServer
+	(*AddressRange)(nil),                 // 41: ddash.pfsenseapi.AddressRange
+	(*StaticMapping)(nil),                // 42: ddash.pfsenseapi.StaticMapping
+	(*ListAliasesRequest)(nil),           // 43: ddash.pfsenseapi.ListAliasesRequest
+	(*ListAliasesResponse)(nil),          // 44: ddash.pfsenseapi.ListAliasesResponse
+	(*Alias)(nil),                        // 45: ddash.pfsenseapi.Alias
+	(*ListInterfacesRequest)(nil),        // 46: ddash.pfsenseapi.ListInterfacesRequest
+	(*ListInterfacesResponse)(nil),       // 47: ddash.pfsenseapi.ListInterfacesResponse
+	(*Interface)(nil),                    // 48: ddash.pfsenseapi.Interface
+	(*ListWireguardTunnelsRequest)(nil),  // 49: ddash.pfsenseapi.ListWireguardTunnelsRequest
+	(*ListWireguardTunnelsResponse)(nil), // 50: ddash.pfsenseapi.ListWireguardTunnelsResponse
+	(*WireguardTunnel)(nil),              // 51: ddash.pfsenseapi.WireguardTunnel
+	(*WireguardPeer)(nil),                // 52: ddash.pfsenseapi.WireguardPeer
+	(*ListFirewallRulesRequest)(nil),     // 53: ddash.pfsenseapi.ListFirewallRulesRequest
+	(*ListFirewallRulesResponse)(nil),    // 54: ddash.pfsenseapi.ListFirewallRulesResponse
+	(*FirewallRule)(nil),                 // 55: ddash.pfsenseapi.FirewallRule
+	(*config.Choices)(nil),               // 56: ddash.config.Choices
+	(*timestamppb.Timestamp)(nil),        // 57: google.protobuf.Timestamp
 }
 var file_pfsense_api_pfsense_api_proto_depIdxs = []int32{
 	3,  // 0: ddash.pfsenseapi.ListWireguardPeersResponse.peers:type_name -> ddash.pfsenseapi.WireguardPeerConfig
@@ -3660,63 +3757,65 @@ var file_pfsense_api_pfsense_api_proto_depIdxs = []int32{
 	12, // 10: ddash.pfsenseapi.Readdress.host_override:type_name -> ddash.pfsenseapi.HostName
 	12, // 11: ddash.pfsenseapi.AliasChange.parent:type_name -> ddash.pfsenseapi.HostName
 	9,  // 12: ddash.pfsenseapi.AliasChange.alias:type_name -> ddash.pfsenseapi.HostOverrideAlias
-	40, // 13: ddash.pfsenseapi.CreateStaticMappingRequest.mapping:type_name -> ddash.pfsenseapi.StaticMapping
-	40, // 14: ddash.pfsenseapi.CreateStaticMappingResponse.mapping:type_name -> ddash.pfsenseapi.StaticMapping
-	40, // 15: ddash.pfsenseapi.RenameStaticMappingResponse.mapping:type_name -> ddash.pfsenseapi.StaticMapping
-	43, // 16: ddash.pfsenseapi.AddAliasAddressResponse.alias:type_name -> ddash.pfsenseapi.Alias
-	43, // 17: ddash.pfsenseapi.RemoveAliasAddressResponse.alias:type_name -> ddash.pfsenseapi.Alias
-	43, // 18: ddash.pfsenseapi.MoveAliasAddressResponse.aliases:type_name -> ddash.pfsenseapi.Alias
-	28, // 19: ddash.pfsenseapi.ListGatewaysResponse.gateways:type_name -> ddash.pfsenseapi.Gateway
-	31, // 20: ddash.pfsenseapi.ListGatewayGroupsResponse.groups:type_name -> ddash.pfsenseapi.GatewayGroup
-	32, // 21: ddash.pfsenseapi.GatewayGroup.members:type_name -> ddash.pfsenseapi.GatewayGroupMember
-	35, // 22: ddash.pfsenseapi.ListLeasesResponse.leases:type_name -> ddash.pfsenseapi.Lease
-	38, // 23: ddash.pfsenseapi.ListDhcpServersResponse.servers:type_name -> ddash.pfsenseapi.DhcpServer
-	39, // 24: ddash.pfsenseapi.DhcpServer.pools:type_name -> ddash.pfsenseapi.AddressRange
-	40, // 25: ddash.pfsenseapi.DhcpServer.static_mappings:type_name -> ddash.pfsenseapi.StaticMapping
-	43, // 26: ddash.pfsenseapi.ListAliasesResponse.aliases:type_name -> ddash.pfsenseapi.Alias
-	54, // 27: ddash.pfsenseapi.ListAliasesResponse.choices:type_name -> ddash.config.Choices
-	46, // 28: ddash.pfsenseapi.ListInterfacesResponse.interfaces:type_name -> ddash.pfsenseapi.Interface
-	55, // 29: ddash.pfsenseapi.ListInterfacesResponse.read_at:type_name -> google.protobuf.Timestamp
-	49, // 30: ddash.pfsenseapi.ListWireguardTunnelsResponse.tunnels:type_name -> ddash.pfsenseapi.WireguardTunnel
-	50, // 31: ddash.pfsenseapi.WireguardTunnel.peers:type_name -> ddash.pfsenseapi.WireguardPeer
-	55, // 32: ddash.pfsenseapi.WireguardPeer.latest_handshake:type_name -> google.protobuf.Timestamp
-	53, // 33: ddash.pfsenseapi.ListFirewallRulesResponse.rules:type_name -> ddash.pfsenseapi.FirewallRule
-	26, // 34: ddash.pfsenseapi.PfsenseApiService.ListGateways:input_type -> ddash.pfsenseapi.ListGatewaysRequest
-	29, // 35: ddash.pfsenseapi.PfsenseApiService.ListGatewayGroups:input_type -> ddash.pfsenseapi.ListGatewayGroupsRequest
-	33, // 36: ddash.pfsenseapi.PfsenseApiService.ListLeases:input_type -> ddash.pfsenseapi.ListLeasesRequest
-	36, // 37: ddash.pfsenseapi.PfsenseApiService.ListDhcpServers:input_type -> ddash.pfsenseapi.ListDhcpServersRequest
-	41, // 38: ddash.pfsenseapi.PfsenseApiService.ListAliases:input_type -> ddash.pfsenseapi.ListAliasesRequest
-	44, // 39: ddash.pfsenseapi.PfsenseApiService.ListInterfaces:input_type -> ddash.pfsenseapi.ListInterfacesRequest
-	47, // 40: ddash.pfsenseapi.PfsenseApiService.ListWireguardTunnels:input_type -> ddash.pfsenseapi.ListWireguardTunnelsRequest
-	51, // 41: ddash.pfsenseapi.PfsenseApiService.ListFirewallRules:input_type -> ddash.pfsenseapi.ListFirewallRulesRequest
+	42, // 13: ddash.pfsenseapi.CreateStaticMappingRequest.mapping:type_name -> ddash.pfsenseapi.StaticMapping
+	42, // 14: ddash.pfsenseapi.CreateStaticMappingResponse.mapping:type_name -> ddash.pfsenseapi.StaticMapping
+	42, // 15: ddash.pfsenseapi.RenameStaticMappingResponse.mapping:type_name -> ddash.pfsenseapi.StaticMapping
+	45, // 16: ddash.pfsenseapi.AddAliasAddressResponse.alias:type_name -> ddash.pfsenseapi.Alias
+	45, // 17: ddash.pfsenseapi.RemoveAliasAddressResponse.alias:type_name -> ddash.pfsenseapi.Alias
+	45, // 18: ddash.pfsenseapi.MoveAliasAddressResponse.aliases:type_name -> ddash.pfsenseapi.Alias
+	30, // 19: ddash.pfsenseapi.ListGatewaysResponse.gateways:type_name -> ddash.pfsenseapi.Gateway
+	33, // 20: ddash.pfsenseapi.ListGatewayGroupsResponse.groups:type_name -> ddash.pfsenseapi.GatewayGroup
+	34, // 21: ddash.pfsenseapi.GatewayGroup.members:type_name -> ddash.pfsenseapi.GatewayGroupMember
+	37, // 22: ddash.pfsenseapi.ListLeasesResponse.leases:type_name -> ddash.pfsenseapi.Lease
+	40, // 23: ddash.pfsenseapi.ListDhcpServersResponse.servers:type_name -> ddash.pfsenseapi.DhcpServer
+	41, // 24: ddash.pfsenseapi.DhcpServer.pools:type_name -> ddash.pfsenseapi.AddressRange
+	42, // 25: ddash.pfsenseapi.DhcpServer.static_mappings:type_name -> ddash.pfsenseapi.StaticMapping
+	45, // 26: ddash.pfsenseapi.ListAliasesResponse.aliases:type_name -> ddash.pfsenseapi.Alias
+	56, // 27: ddash.pfsenseapi.ListAliasesResponse.choices:type_name -> ddash.config.Choices
+	48, // 28: ddash.pfsenseapi.ListInterfacesResponse.interfaces:type_name -> ddash.pfsenseapi.Interface
+	57, // 29: ddash.pfsenseapi.ListInterfacesResponse.read_at:type_name -> google.protobuf.Timestamp
+	51, // 30: ddash.pfsenseapi.ListWireguardTunnelsResponse.tunnels:type_name -> ddash.pfsenseapi.WireguardTunnel
+	52, // 31: ddash.pfsenseapi.WireguardTunnel.peers:type_name -> ddash.pfsenseapi.WireguardPeer
+	57, // 32: ddash.pfsenseapi.WireguardPeer.latest_handshake:type_name -> google.protobuf.Timestamp
+	55, // 33: ddash.pfsenseapi.ListFirewallRulesResponse.rules:type_name -> ddash.pfsenseapi.FirewallRule
+	28, // 34: ddash.pfsenseapi.PfsenseApiService.ListGateways:input_type -> ddash.pfsenseapi.ListGatewaysRequest
+	31, // 35: ddash.pfsenseapi.PfsenseApiService.ListGatewayGroups:input_type -> ddash.pfsenseapi.ListGatewayGroupsRequest
+	35, // 36: ddash.pfsenseapi.PfsenseApiService.ListLeases:input_type -> ddash.pfsenseapi.ListLeasesRequest
+	38, // 37: ddash.pfsenseapi.PfsenseApiService.ListDhcpServers:input_type -> ddash.pfsenseapi.ListDhcpServersRequest
+	43, // 38: ddash.pfsenseapi.PfsenseApiService.ListAliases:input_type -> ddash.pfsenseapi.ListAliasesRequest
+	46, // 39: ddash.pfsenseapi.PfsenseApiService.ListInterfaces:input_type -> ddash.pfsenseapi.ListInterfacesRequest
+	49, // 40: ddash.pfsenseapi.PfsenseApiService.ListWireguardTunnels:input_type -> ddash.pfsenseapi.ListWireguardTunnelsRequest
+	53, // 41: ddash.pfsenseapi.PfsenseApiService.ListFirewallRules:input_type -> ddash.pfsenseapi.ListFirewallRulesRequest
 	16, // 42: ddash.pfsenseapi.PfsenseApiService.CreateStaticMapping:input_type -> ddash.pfsenseapi.CreateStaticMappingRequest
 	18, // 43: ddash.pfsenseapi.PfsenseApiService.RenameStaticMapping:input_type -> ddash.pfsenseapi.RenameStaticMappingRequest
-	20, // 44: ddash.pfsenseapi.PfsenseApiService.AddAliasAddress:input_type -> ddash.pfsenseapi.AddAliasAddressRequest
-	22, // 45: ddash.pfsenseapi.PfsenseApiService.RemoveAliasAddress:input_type -> ddash.pfsenseapi.RemoveAliasAddressRequest
-	24, // 46: ddash.pfsenseapi.PfsenseApiService.MoveAliasAddress:input_type -> ddash.pfsenseapi.MoveAliasAddressRequest
-	6,  // 47: ddash.pfsenseapi.PfsenseApiService.ListHostOverrides:input_type -> ddash.pfsenseapi.ListHostOverridesRequest
-	10, // 48: ddash.pfsenseapi.PfsenseApiService.ChangeHostOverrides:input_type -> ddash.pfsenseapi.ChangeHostOverridesRequest
-	1,  // 49: ddash.pfsenseapi.PfsenseApiService.ListWireguardPeers:input_type -> ddash.pfsenseapi.ListWireguardPeersRequest
-	4,  // 50: ddash.pfsenseapi.PfsenseApiService.CreateWireguardPeer:input_type -> ddash.pfsenseapi.CreateWireguardPeerRequest
-	27, // 51: ddash.pfsenseapi.PfsenseApiService.ListGateways:output_type -> ddash.pfsenseapi.ListGatewaysResponse
-	30, // 52: ddash.pfsenseapi.PfsenseApiService.ListGatewayGroups:output_type -> ddash.pfsenseapi.ListGatewayGroupsResponse
-	34, // 53: ddash.pfsenseapi.PfsenseApiService.ListLeases:output_type -> ddash.pfsenseapi.ListLeasesResponse
-	37, // 54: ddash.pfsenseapi.PfsenseApiService.ListDhcpServers:output_type -> ddash.pfsenseapi.ListDhcpServersResponse
-	42, // 55: ddash.pfsenseapi.PfsenseApiService.ListAliases:output_type -> ddash.pfsenseapi.ListAliasesResponse
-	45, // 56: ddash.pfsenseapi.PfsenseApiService.ListInterfaces:output_type -> ddash.pfsenseapi.ListInterfacesResponse
-	48, // 57: ddash.pfsenseapi.PfsenseApiService.ListWireguardTunnels:output_type -> ddash.pfsenseapi.ListWireguardTunnelsResponse
-	52, // 58: ddash.pfsenseapi.PfsenseApiService.ListFirewallRules:output_type -> ddash.pfsenseapi.ListFirewallRulesResponse
-	17, // 59: ddash.pfsenseapi.PfsenseApiService.CreateStaticMapping:output_type -> ddash.pfsenseapi.CreateStaticMappingResponse
-	19, // 60: ddash.pfsenseapi.PfsenseApiService.RenameStaticMapping:output_type -> ddash.pfsenseapi.RenameStaticMappingResponse
-	21, // 61: ddash.pfsenseapi.PfsenseApiService.AddAliasAddress:output_type -> ddash.pfsenseapi.AddAliasAddressResponse
-	23, // 62: ddash.pfsenseapi.PfsenseApiService.RemoveAliasAddress:output_type -> ddash.pfsenseapi.RemoveAliasAddressResponse
-	25, // 63: ddash.pfsenseapi.PfsenseApiService.MoveAliasAddress:output_type -> ddash.pfsenseapi.MoveAliasAddressResponse
-	7,  // 64: ddash.pfsenseapi.PfsenseApiService.ListHostOverrides:output_type -> ddash.pfsenseapi.ListHostOverridesResponse
-	15, // 65: ddash.pfsenseapi.PfsenseApiService.ChangeHostOverrides:output_type -> ddash.pfsenseapi.ChangeHostOverridesResponse
-	2,  // 66: ddash.pfsenseapi.PfsenseApiService.ListWireguardPeers:output_type -> ddash.pfsenseapi.ListWireguardPeersResponse
-	5,  // 67: ddash.pfsenseapi.PfsenseApiService.CreateWireguardPeer:output_type -> ddash.pfsenseapi.CreateWireguardPeerResponse
-	51, // [51:68] is the sub-list for method output_type
-	34, // [34:51] is the sub-list for method input_type
+	20, // 44: ddash.pfsenseapi.PfsenseApiService.DeleteStaticMapping:input_type -> ddash.pfsenseapi.DeleteStaticMappingRequest
+	22, // 45: ddash.pfsenseapi.PfsenseApiService.AddAliasAddress:input_type -> ddash.pfsenseapi.AddAliasAddressRequest
+	24, // 46: ddash.pfsenseapi.PfsenseApiService.RemoveAliasAddress:input_type -> ddash.pfsenseapi.RemoveAliasAddressRequest
+	26, // 47: ddash.pfsenseapi.PfsenseApiService.MoveAliasAddress:input_type -> ddash.pfsenseapi.MoveAliasAddressRequest
+	6,  // 48: ddash.pfsenseapi.PfsenseApiService.ListHostOverrides:input_type -> ddash.pfsenseapi.ListHostOverridesRequest
+	10, // 49: ddash.pfsenseapi.PfsenseApiService.ChangeHostOverrides:input_type -> ddash.pfsenseapi.ChangeHostOverridesRequest
+	1,  // 50: ddash.pfsenseapi.PfsenseApiService.ListWireguardPeers:input_type -> ddash.pfsenseapi.ListWireguardPeersRequest
+	4,  // 51: ddash.pfsenseapi.PfsenseApiService.CreateWireguardPeer:input_type -> ddash.pfsenseapi.CreateWireguardPeerRequest
+	29, // 52: ddash.pfsenseapi.PfsenseApiService.ListGateways:output_type -> ddash.pfsenseapi.ListGatewaysResponse
+	32, // 53: ddash.pfsenseapi.PfsenseApiService.ListGatewayGroups:output_type -> ddash.pfsenseapi.ListGatewayGroupsResponse
+	36, // 54: ddash.pfsenseapi.PfsenseApiService.ListLeases:output_type -> ddash.pfsenseapi.ListLeasesResponse
+	39, // 55: ddash.pfsenseapi.PfsenseApiService.ListDhcpServers:output_type -> ddash.pfsenseapi.ListDhcpServersResponse
+	44, // 56: ddash.pfsenseapi.PfsenseApiService.ListAliases:output_type -> ddash.pfsenseapi.ListAliasesResponse
+	47, // 57: ddash.pfsenseapi.PfsenseApiService.ListInterfaces:output_type -> ddash.pfsenseapi.ListInterfacesResponse
+	50, // 58: ddash.pfsenseapi.PfsenseApiService.ListWireguardTunnels:output_type -> ddash.pfsenseapi.ListWireguardTunnelsResponse
+	54, // 59: ddash.pfsenseapi.PfsenseApiService.ListFirewallRules:output_type -> ddash.pfsenseapi.ListFirewallRulesResponse
+	17, // 60: ddash.pfsenseapi.PfsenseApiService.CreateStaticMapping:output_type -> ddash.pfsenseapi.CreateStaticMappingResponse
+	19, // 61: ddash.pfsenseapi.PfsenseApiService.RenameStaticMapping:output_type -> ddash.pfsenseapi.RenameStaticMappingResponse
+	21, // 62: ddash.pfsenseapi.PfsenseApiService.DeleteStaticMapping:output_type -> ddash.pfsenseapi.DeleteStaticMappingResponse
+	23, // 63: ddash.pfsenseapi.PfsenseApiService.AddAliasAddress:output_type -> ddash.pfsenseapi.AddAliasAddressResponse
+	25, // 64: ddash.pfsenseapi.PfsenseApiService.RemoveAliasAddress:output_type -> ddash.pfsenseapi.RemoveAliasAddressResponse
+	27, // 65: ddash.pfsenseapi.PfsenseApiService.MoveAliasAddress:output_type -> ddash.pfsenseapi.MoveAliasAddressResponse
+	7,  // 66: ddash.pfsenseapi.PfsenseApiService.ListHostOverrides:output_type -> ddash.pfsenseapi.ListHostOverridesResponse
+	15, // 67: ddash.pfsenseapi.PfsenseApiService.ChangeHostOverrides:output_type -> ddash.pfsenseapi.ChangeHostOverridesResponse
+	2,  // 68: ddash.pfsenseapi.PfsenseApiService.ListWireguardPeers:output_type -> ddash.pfsenseapi.ListWireguardPeersResponse
+	5,  // 69: ddash.pfsenseapi.PfsenseApiService.CreateWireguardPeer:output_type -> ddash.pfsenseapi.CreateWireguardPeerResponse
+	52, // [52:70] is the sub-list for method output_type
+	34, // [34:52] is the sub-list for method input_type
 	34, // [34:34] is the sub-list for extension type_name
 	34, // [34:34] is the sub-list for extension extendee
 	0,  // [0:34] is the sub-list for field type_name
@@ -3734,14 +3833,14 @@ func file_pfsense_api_pfsense_api_proto_init() {
 		(*HostOverrideStep_AddAlias)(nil),
 		(*HostOverrideStep_RemoveAlias)(nil),
 	}
-	file_pfsense_api_pfsense_api_proto_msgTypes[28].OneofWrappers = []any{}
+	file_pfsense_api_pfsense_api_proto_msgTypes[30].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pfsense_api_pfsense_api_proto_rawDesc), len(file_pfsense_api_pfsense_api_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   54,
+			NumMessages:   56,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
